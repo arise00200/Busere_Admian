@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<title>إدارة إيريبوس | Erebus Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#0a0a0f;--panel:#14141c;--panel2:#1b1b25;--line:rgba(255,255,255,.08);--primary:#9d4edd;--primary2:#b57ce8;--primary-glow:rgba(157,78,221,.15);--gold:#c9a961;--gold2:#e6c988;--text:#f1f0f4;--muted:#9897a5;--green:#49b783;--red:#df6673;--blue:#76a8ef;--radius:16px;--shadow:0 18px 55px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(157,78,221,.12),transparent 40%),radial-gradient(ellipse at 15% 110%,rgba(201,169,97,.06),transparent 35%),var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.84rem}.gold{color:var(--gold2)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(440px,100%);background:linear-gradient(160deg,#1b1b25,#121218);border:1px solid rgba(157,78,221,.25);border-radius:24px;padding:34px;box-shadow:var(--shadow)}.crest{width:72px;height:72px;margin:0 auto 16px;border:1px solid var(--primary);border-radius:50%;display:grid;place-items:center;color:var(--primary2);font:700 34px 'Shippori Mincho B1',serif;box-shadow:0 0 32px rgba(157,78,221,.25)}.login-card h1{text-align:center;margin:0;font-size:1.7rem}.login-card>p{text-align:center;color:var(--muted);margin:6px 0 24px}.stack{display:grid;gap:14px}.label{display:block;color:#cccbd3;font-size:.9rem;margin-bottom:6px}.field{width:100%;background:#0e0e14;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none;transition:.2s}.field:focus{border-color:rgba(157,78,221,.6);box-shadow:0 0 0 3px rgba(157,78,221,.12)}.field::placeholder{color:#777684}textarea.field{min-height:110px;resize:vertical;line-height:1.65}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 15px;color:var(--text);font-weight:700;transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}.btn:disabled{opacity:.5;cursor:wait;transform:none}.btn-primary{color:#fff;background:linear-gradient(135deg,var(--primary2),#7b2fbc)}.btn-soft{background:#ffffff0a;border-color:var(--line)}.btn-danger{background:rgba(223,102,115,.08);color:#ff9ca5;border-color:rgba(223,102,115,.2)}.btn-good{background:rgba(73,183,131,.09);color:#75d7a7;border-color:rgba(73,183,131,.2)}.btn-sm{padding:7px 10px;font-size:.84rem;border-radius:8px}.full{width:100%}
+.notice{border:1px solid rgba(201,169,97,.31);background:rgba(201,169,97,.07);color:#e8d6ad;padding:11px 13px;border-radius:10px;font-size:.9rem;line-height:1.6}.error{border-color:rgba(223,102,115,.33);background:rgba(223,102,115,.06);color:#ffabb1}.success{border-color:rgba(73,183,131,.33);background:rgba(73,183,131,.06);color:#8be0b6}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.sidebar{background:#0e0e15;border-left:1px solid var(--line);padding:20px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:10;overflow-y:auto}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;border-bottom:1px solid var(--line);margin-bottom:20px}.brand-mark{width:44px;height:44px;border:1px solid rgba(157,78,221,.6);border-radius:50%;display:grid;place-items:center;color:var(--primary2);font:700 22px 'Shippori Mincho B1',serif}.brand strong{display:block;font-size:1.03rem}.brand small{color:var(--muted);font-size:.76rem}.nav{display:grid;gap:4px}.nav .nav-section{font-size:.72rem;color:#6a6977;text-transform:uppercase;letter-spacing:.5px;padding:12px 12px 6px;font-weight:700}.nav button{border:0;background:transparent;color:#b4b3be;text-align:right;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:.92rem;transition:.15s}.nav button i{width:19px;color:#8a8997;font-size:.9rem}.nav button:hover,.nav button.active{background:var(--primary-glow);color:var(--primary2)}.nav button.active i{color:var(--primary)}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0}.user-line{display:flex;align-items:center;gap:9px;font-size:.84rem;color:#ddd}.avatar{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:var(--primary-glow);color:var(--primary2)}.side-actions{display:flex;gap:8px;margin-top:12px}.main{min-width:0}.topbar{min-height:75px;padding:15px 27px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:rgba(10,10,15,.79);position:sticky;top:0;z-index:8;backdrop-filter:blur(14px)}.top-title{display:flex;align-items:center;gap:12px}.top-title h1{font-size:1.25rem;margin:0}.top-title p{font-size:.82rem;color:var(--muted);margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:9px}.connection{font-size:.81rem;color:#8dd7ad;display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 11px #49b783}.content{max-width:1440px;margin:auto;padding:25px 27px 48px}
+.page{display:none}.page.active{display:block}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:21px;flex-wrap:wrap}.page-heading h2{margin:0;font-size:1.35rem}.page-heading p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.stat-card,.card{background:linear-gradient(150deg,#181821,#131319);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px rgba(0,0,0,.09)}.stat-card{padding:18px;display:flex;align-items:center;justify-content:space-between}.stat-card .number{font-size:1.6rem;font-weight:800;line-height:1.15}.stat-card .caption{color:var(--muted);font-size:.86rem;margin-top:5px}.stat-icon{width:46px;height:46px;border-radius:14px;background:var(--primary-glow);color:var(--primary2);display:grid;place-items:center;font-size:1.05rem}.stat-icon.gold{background:rgba(201,169,97,.08);color:var(--gold2)}.stat-icon.green{background:rgba(73,183,131,.09);color:#75d7a7}.stat-icon.blue{background:rgba(118,168,239,.09);color:#a5c5ff}
+.card{padding:19px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card-head h3{margin:0;font-size:1.03rem}.grid-two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.table-wrap{overflow-x:auto}.table{border-collapse:collapse;width:100%;min-width:720px}.table th,.table td{text-align:right;padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:middle}.table th{font-size:.84rem;color:#aaa9b5;font-weight:600}.table td{font-size:.91rem}.table tbody tr:hover{background:rgba(255,255,255,.02)}
+.badge{display:inline-flex;border-radius:30px;padding:4px 9px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.05);color:#ccc}.badge.boys{background:rgba(118,168,239,.11);color:#a5c5ff}.badge.girls{background:rgba(225,124,166,.11);color:#f2a8c2}.badge.mixed{background:rgba(201,169,97,.11);color:#e6c988}.badge.on{background:rgba(73,183,131,.09);color:#82d8ad}.badge.off{background:rgba(223,102,115,.09);color:#ff9da5}.badge.pending{background:rgba(201,169,97,.11);color:#e6c988}.badge.processing{background:rgba(118,168,239,.11);color:#a5c5ff}.badge.shipped{background:rgba(157,78,221,.15);color:#d5b8f0}.badge.delivered{background:rgba(73,183,131,.09);color:#82d8ad}.badge.cancelled{background:rgba(223,102,115,.09);color:#ff9da5}
+.empty{padding:30px 14px;text-align:center;color:var(--muted);border:1px dashed rgba(255,255,255,.12);border-radius:12px}.empty i{font-size:1.6rem;color:#676674;margin-bottom:10px;display:block}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar .field{max-width:270px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid .wide{grid-column:1/-1}.form-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px;margin-top:2px;color:var(--primary2);font-weight:700}.checkbox-line{display:flex;align-items:center;gap:9px;color:#d3d2db;padding:9px 0}.checkbox-line input{accent-color:var(--primary);width:17px;height:17px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-box{background:#15151d;border:1px solid rgba(255,255,255,.1);border-radius:18px;width:min(860px,100%);max-height:min(92vh,900px);overflow:auto;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 21px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(21,21,29,.95);z-index:3}.modal-head h3{margin:0}.modal-body{padding:21px}.modal-actions{display:flex;justify-content:flex-start;gap:9px;padding:16px 21px;border-top:1px solid var(--line);position:sticky;bottom:0;background:rgba(21,21,29,.95)}.close-x{width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03);color:#ddd}
+.toast{position:fixed;bottom:22px;left:22px;z-index:80;padding:12px 16px;border-radius:11px;background:#22232d;border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);max-width:min(420px,calc(100vw - 40px));opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.toast.error{background:#2a1a1c;border-color:rgba(223,102,115,.3)}.toast.success{background:#15251e;border-color:rgba(73,183,131,.3)}
+.setup-block{background:#0d0d13;border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:9px;overflow:auto;direction:ltr;text-align:left;color:#dad9e2;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.setup-step{display:grid;grid-template-columns:30px 1fr;gap:11px;margin:14px 0}.step-num{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--primary-glow);color:var(--primary2);font-weight:800}.step-body{color:#c2c1ca;line-height:1.65}.step-body strong{color:var(--text)}
+.product-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#252530}.item-cell{display:flex;align-items:center;gap:10px;min-width:180px}.item-cell strong{display:block}.item-cell small{color:var(--muted);display:block}.image-field{display:grid;grid-template-columns:1fr 92px;gap:9px;align-items:end}.preview{width:92px;height:72px;border-radius:10px;object-fit:cover;background:#20202b;border:1px solid var(--line)}
+.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.01)}.list-row img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#252530}.list-row .row-main{min-width:0;flex:1}.list-row strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list-row small{display:block;color:var(--muted);margin-top:3px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.top-menu{display:none}.page-note{padding:13px 15px;border:1px solid rgba(118,168,239,.19);background:rgba(118,168,239,.04);border-radius:11px;color:#c5d8f8;line-height:1.6;margin-bottom:15px;font-size:.9rem}
+.req-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px}
+@media(max-width:1000px){.app{grid-template-columns:220px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;top:0;right:0;bottom:0;width:min(285px,85vw);height:100dvh;transform:translateX(105%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.mobile-open{transform:translateX(0)}.top-menu{display:inline-flex}.topbar{padding:12px 15px}.content{padding:19px 14px 38px}.top-title h1{font-size:1.05rem}.connection span:last-child{display:none}.page-heading{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.stats{gap:9px}.stat-card{padding:13px}.stat-card .number{font-size:1.3rem}.stat-icon{width:39px;height:39px}.toolbar .field{max-width:none;flex:1;min-width:150px}.login-card{padding:25px 20px}.req-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="crest">Ε</div>
+    <h1>إدارة إيريبوس</h1>
+    <p>EREBUS · KINGDOM OF DARKNESS</p>
+    <div id="configWarning" class="notice hidden" style="margin-bottom:14px"></div>
+    <form id="loginForm" class="stack">
+      <label><span class="label">البريد الإلكتروني للمدير</span><input class="field" id="loginEmail" type="email" autocomplete="username" required placeholder="admin@erebus.com"></label>
+      <label><span class="label">كلمة المرور</span><input class="field" id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+      <button id="loginBtn" class="btn btn-primary full" type="submit"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+      <div id="loginError" class="notice error hidden" role="alert"></div>
+    </form>
+    <p class="small" style="margin:18px 0 0;text-align:center;color:var(--muted)">© 2025 Erebus · جميع الحقوق محفوظة</p>
+  </div>
+</section>
+
+<div id="appView" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><div class="brand-mark">Ε</div><div><strong>إيريبوس</strong><small>لوحة الإدارة</small></div></div>
+    <nav class="nav">
+      <div class="nav-section">الرئيسية</div>
+      <button class="active" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i>لوحة التحكم</button>
+      <div class="nav-section">المتجر</div>
+      <button data-page="products"><i class="fa-solid fa-box"></i>المنتجات</button>
+      <button data-page="orders"><i class="fa-solid fa-receipt"></i>الطلبات <span id="ordersBadge" class="badge pending hidden" style="margin-right:auto">0</span></button>
+      <button data-page="coupons"><i class="fa-solid fa-ticket"></i>كوبونات الخصم</button>
+      <div class="nav-section">المجتمع</div>
+      <button data-page="guilds"><i class="fa-solid fa-people-group"></i>النقابات</button>
+      <button data-page="members"><i class="fa-solid fa-users"></i>الأعضاء</button>
+      <button data-page="requests"><i class="fa-solid fa-inbox"></i>طلبات الانضمام <span id="pendingBadge" class="badge pending hidden" style="margin-right:auto">0</span></button>
+      <div class="nav-section">المحتوى</div>
+      <button data-page="content"><i class="fa-solid fa-file-pen"></i>محتوى الموقع</button>
+      <button data-page="announcements"><i class="fa-solid fa-bullhorn"></i>الإعلانات</button>
+      <div class="nav-section">النظام</div>
+      <button data-page="setup"><i class="fa-solid fa-sliders"></i>إعداد الربط</button>
+    </nav>
+    <div class="side-foot">
+      <div class="user-line"><span class="avatar"><i class="fa-solid fa-user-shield"></i></span><span id="adminEmail" style="overflow:hidden;text-overflow:ellipsis">مدير</span></div>
+      <div class="side-actions"><button id="signOutBtn" class="btn btn-soft btn-sm full"><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-title">
+        <button id="menuBtn" class="btn btn-soft top-menu" aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+        <div><h1 id="topPageTitle">لوحة التحكم</h1><p>إدارة مملكة إيريبوس</p></div>
+      </div>
+      <div class="top-actions">
+        <span class="connection"><i class="dot"></i><span id="connectionText">متصل</span></span>
+        <button id="refreshBtn" class="btn btn-soft btn-sm" title="تحديث"><i class="fa-solid fa-rotate"></i></button>
+      </div>
+    </header>
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-heading"><div><h2>مرحباً بك في إيريبوس</h2><p>نظرة شاملة على المتجر والمجتمع.</p></div></div>
+        <div class="stats">
+          <div class="stat-card"><div><div class="number" id="statProducts">—</div><div class="caption">منتجات نشطة</div></div><div class="stat-icon"><i class="fa-solid fa-box"></i></div></div>
+          <div class="stat-card"><div><div class="number" id="statOrders">—</div><div class="caption">إجمالي الطلبات</div></div><div class="stat-icon gold"><i class="fa-solid fa-receipt"></i></div></div>
+          <div class="stat-card"><div><div class="number" id="statRevenue">—</div><div class="caption">الإيرادات</div></div><div class="stat-icon green"><i class="fa-solid fa-coins"></i></div></div>
+          <div class="stat-card"><div><div class="number" id="statMembers">—</div><div class="caption">الأعضاء المسجلين</div></div><div class="stat-icon blue"><i class="fa-solid fa-users"></i></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat-card"><div><div class="number" id="statGuilds">—</div><div class="caption">النقابات النشطة</div></div><div class="stat-icon"><i class="fa-solid fa-people-group"></i></div></div>
+          <div class="stat-card"><div><div class="number" id="statPendingOrders">—</div><div class="caption">طلبات قيد الانتظار</div></div><div class="stat-icon gold"><i class="fa-solid fa-clock"></i></div></div>
+          <div class="stat-card"><div><div class="number" id="statPendingRequests">—</div><div class="caption">طلبات انضمام معلقة</div></div><div class="stat-icon blue"><i class="fa-solid fa-inbox"></i></div></div>
+          <div class="stat-card"><div><div class="number" id="statTotalCoupons">—</div><div class="caption">كوبونات مفعّلة</div></div><div class="stat-icon green"><i class="fa-solid fa-ticket"></i></div></div>
+        </div>
+        <div class="grid-two">
+          <div class="card"><div class="card-head"><h3>أحدث الطلبات</h3><button class="btn btn-soft btn-sm" onclick="document.querySelector('[data-page=orders]').click()">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><div id="recentOrders" class="list"></div></div>
+          <div class="card"><div class="card-head"><h3>النقابات النشطة</h3><button class="btn btn-soft btn-sm" onclick="document.querySelector('[data-page=guilds]').click()">إدارة <i class="fa-solid fa-arrow-left"></i></button></div><div id="recentGuilds" class="list"></div></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="page-products" class="page">
+        <div class="page-heading"><div><h2>المنتجات</h2><p>إدارة منتجات المتجر.</p></div><button class="btn btn-primary" id="newProductBtn"><i class="fa-solid fa-plus"></i> منتج جديد</button></div>
+        <div class="card">
+          <div class="toolbar">
+            <input id="productSearch" class="field" placeholder="ابحث بالاسم أو SKU">
+            <select id="productFilter" class="field" style="max-width:160px"><option value="all">الكل</option><option value="active">مفعّل</option><option value="inactive">متوقف</option><option value="lowstock">مخزون منخفض</option></select>
+          </div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>المنتج</th><th>الفئة</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="productTable"></tbody></table></div>
+          <div id="productEmpty" class="empty hidden"><i class="fa-solid fa-box"></i>لا توجد منتجات. اضغط "منتج جديد" أو استورد من صفحة الإعداد.</div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="page-orders" class="page">
+        <div class="page-heading"><div><h2>الطلبات</h2><p>متابعة طلبات المتجر.</p></div></div>
+        <div class="card">
+          <div class="toolbar">
+            <input id="orderSearch" class="field" placeholder="ابحث برقم الطلب أو اسم العميل">
+            <select id="orderFilter" class="field" style="max-width:160px"><option value="all">كل الحالات</option><option value="pending">قيد الانتظار</option><option value="processing">قيد التجهيز</option><option value="shipped">تم الشحن</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option></select>
+          </div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="orderTable"></tbody></table></div>
+          <div id="orderEmpty" class="empty hidden"><i class="fa-solid fa-receipt"></i>لا توجد طلبات بعد.</div>
+        </div>
+      </section>
+
+      <!-- COUPONS -->
+      <section id="page-coupons" class="page">
+        <div class="page-heading"><div><h2>كوبونات الخصم</h2><p>إنشاء وإدارة أكواد الخصم.</p></div><button class="btn btn-primary" id="newCouponBtn"><i class="fa-solid fa-plus"></i> كوبون جديد</button></div>
+        <div class="card">
+          <div class="table-wrap"><table class="table"><thead><tr><th>الكود</th><th>القيمة</th><th>الاستخدامات</th><th>ينتهي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="couponTable"></tbody></table></div>
+          <div id="couponEmpty" class="empty hidden"><i class="fa-solid fa-ticket"></i>لا توجد كوبونات.</div>
+        </div>
+      </section>
+
+      <!-- GUILDS -->
+      <section id="page-guilds" class="page">
+        <div class="page-heading"><div><h2>النقابات</h2><p>إدارة النقابات وأعضائها.</p></div><button class="btn btn-primary" id="newGuildBtn"><i class="fa-solid fa-plus"></i> نقابة جديدة</button></div>
+        <div class="card">
+          <div class="toolbar">
+            <input id="guildSearch" class="field" placeholder="ابحث بالاسم أو المؤسس">
+            <select id="guildFilter" class="field" style="max-width:160px"><option value="all">كل الفئات</option><option value="boys">شباب</option><option value="girls">بنات</option><option value="mixed">مختلط</option></select>
+          </div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>النقابة</th><th>الفئة</th><th>الأعضاء</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="guildTable"></tbody></table></div>
+          <div id="guildEmpty" class="empty hidden"><i class="fa-solid fa-people-group"></i>لا توجد نقابات.</div>
+        </div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section id="page-members" class="page">
+        <div class="page-heading"><div><h2>الأعضاء</h2><p>كل العضويات المسجلة في Firestore.</p></div></div>
+        <div class="card">
+          <div class="toolbar"><input id="memberSearch" class="field" placeholder="ابحث بالـ UID أو البريد"></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th>العضو</th><th>النقابة</th><th>تاريخ الانضمام</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="memberTable"></tbody></table></div>
+          <div id="memberEmpty" class="empty hidden"><i class="fa-solid fa-users"></i>لا يوجد أعضاء بعد.</div>
+        </div>
+      </section>
+
+      <!-- REQUESTS -->
+      <section id="page-requests" class="page">
+        <div class="page-heading"><div><h2>طلبات الانضمام</h2><p>مراجعة الطلبات المستقلة عن العضوية.</p></div></div>
+        <div id="requestsList"></div>
+      </section>
+
+      <!-- CONTENT -->
+      <section id="page-content" class="page">
+        <div class="page-heading"><div><h2>محتوى الموقع</h2><p>نصوص الصفحة الرئيسية.</p></div><button id="saveContentBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ</button></div>
+        <form id="contentForm" class="form-grid" style="gap:16px">
+          <div class="card" style="grid-column:1/-1"><div class="card-head"><h3>الرئيسية</h3></div><div class="form-grid">
+            <label><span class="label">العنوان الرئيسي</span><input id="cHeroTitle" class="field"></label>
+            <label><span class="label">السطر التعريفي</span><input id="cHeroSub" class="field"></label>
+            <label class="wide"><span class="label">الوصف</span><textarea id="cHeroDescription" class="field"></textarea></label>
+            <label><span class="label">عدد الأعضاء</span><input id="cMembers" class="field" type="number"></label>
+            <label><span class="label">ساعات الدعم</span><input id="cSupport" class="field" type="number"></label>
+            <label><span class="label">سنة التأسيس</span><input id="cFounded" class="field" type="number"></label>
+            <label><span class="label">عنوان قسم النقابات</span><input id="cGuildHeading" class="field"></label>
+            <label class="wide"><span class="label">عنوان الدعوة للانضمام</span><input id="cCtaTitle" class="field"></label>
+            <label class="wide"><span class="label">وصف الدعوة</span><textarea id="cCtaDescription" class="field"></textarea></label>
+          </div></div>
+          <div class="card" style="grid-column:1/-1"><div class="card-head"><h3>المميزات (العنوان | الوصف | الأيقونة)</h3></div><textarea id="cFeatures" class="field" style="min-height:150px"></textarea></div>
+          <div class="card" style="grid-column:1/-1"><div class="card-head"><h3>الأسئلة الشائعة (السؤال | الجواب)</h3></div><textarea id="cFaqs" class="field" style="min-height:180px"></textarea></div>
+          <div class="card" style="grid-column:1/-1"><div class="card-head"><h3>القوانين (سطر لكل قانون)</h3></div><textarea id="cRules" class="field" style="min-height:140px"></textarea></div>
+        </form>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section id="page-announcements" class="page">
+        <div class="page-heading"><div><h2>الإعلانات</h2><p>إشعارات تظهر في الموقع.</p></div><button class="btn btn-primary" id="newAnnouncementBtn"><i class="fa-solid fa-plus"></i> إعلان جديد</button></div>
+        <div class="card">
+          <div class="table-wrap"><table class="table"><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="announcementTable"></tbody></table></div>
+          <div id="announcementEmpty" class="empty hidden"><i class="fa-solid fa-bullhorn"></i>لا توجد إعلانات.</div>
+        </div>
+      </section>
+
+      <!-- SETUP -->
+      <section id="page-setup" class="page">
+        <div class="page-heading"><div><h2>إعداد الربط</h2><p>خطوات ربط Firebase.</p></div></div>
+        <div class="card">
+          <div class="setup-step"><div class="step-num">1</div><div class="step-body"><strong>إعداد Firebase:</strong> أنشئ مشروع في Firebase Console، فعّل Authentication (Email/Password + Anonymous)، أنشئ Firestore (Production mode)، وأنشئ حساب أدمن. انسخ UID الأدمن.</div></div>
+          <div class="setup-step"><div class="step-num">2</div><div class="step-body"><strong>حدّث الكود:</strong> استبدل <code>firebaseConfig</code> في أعلى الملف بإعدادات مشروعك، وضع UID في <code>ADMIN_UIDS</code>.</div></div>
+          <div class="setup-step"><div class="step-num">3</div><div class="step-body"><strong>انشر القواعد:</strong> انسخ قواعد Firestore أدناه إلى تبويب Rules في Firebase → Publish.</div></div>
+          <div class="setup-step"><div class="step-num">4</div><div class="step-body"><strong>استورد البيانات:</strong> اضغط زر "استيراد البيانات" أدناه لإنشاء بيانات افتراضية (نقابات، منتجات، إعلان).</div></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin:16px 0"><button id="seedBtn" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> استيراد بيانات افتراضية</button><button id="copyRulesBtn" class="btn btn-soft"><i class="fa-regular fa-copy"></i> نسخ القواعد</button></div>
+          <h3 style="margin:20px 0 7px">قواعد Firestore</h3>
+          <pre id="firestoreRules" class="setup-block">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'CmLv5DwsewcA6I8DPHWI75tYyzm1';
+    }
+    match /guilds/{guildId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /siteContent/{contentId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /orders/{orderId} {
+      allow read, create: if true;
+      allow update, delete: if isAdmin();
+    }
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /members/{memberId} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == memberId);
+      allow create, update: if request.auth != null
+        && request.auth.uid == memberId
+        && request.resource.data.keys().hasAll(['uid','guildId','joinedAt','active'])
+        && request.resource.data.keys().hasOnly(['uid','guildId','joinedAt','active'])
+        && request.resource.data.uid == memberId
+        && request.resource.data.guildId is string
+        && request.resource.data.active == true
+        && exists(/databases/$(database)/documents/guilds/$(request.resource.data.guildId));
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == memberId);
+    }
+    match /requests/{requestId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}</pre>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- GUILD MODAL -->
+<div id="guildModal" class="modal"><div class="modal-box"><div class="modal-head"><h3 id="guildModalTitle">نقابة</h3><button class="close-x" data-close="guildModal"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="guildForm"><div class="modal-body"><div class="form-grid">
+<label><span class="label">المعرف (إنجليزي)</span><input id="gId" class="field" required pattern="[a-z0-9_-]+" maxlength="40" placeholder="knights"></label>
+<label><span class="label">الاسم</span><input id="gTitle" class="field" required maxlength="90"></label>
+<label><span class="label">الفئة</span><select id="gGender" class="field"><option value="boys">شباب</option><option value="girls">بنات</option><option value="mixed">مختلط</option></select></label>
+<label><span class="label">عدد الأعضاء</span><input id="gMembers" class="field" type="number" value="0"></label>
+<label><span class="label">سنة التأسيس</span><input id="gFounded" class="field" type="text" maxlength="20"></label>
+<label><span class="label">رابط واتساب</span><input id="gWhatsapp" class="field" type="url" placeholder="https://chat.whatsapp.com/..."></label>
+<label class="wide"><span class="label">الوصف</span><textarea id="gDesc" class="field"></textarea></label>
+<label class="wide"><span class="label">القوانين</span><textarea id="gRules" class="field"></textarea></label>
+<label><span class="label">رابط الغلاف</span><div class="image-field"><input id="gCover" class="field" type="url"><img id="previewCover" class="preview" alt=""></div></label>
+<label><span class="label">رابط البطاقة</span><div class="image-field"><input id="gPoster" class="field" type="url"><img id="previewPoster" class="preview" alt=""></div></label>
+<label><span class="label">اسم المؤسس</span><input id="gFounderName" class="field"></label>
+<label><span class="label">صفة المؤسس</span><input id="gFounderTitle" class="field"></label>
+<label class="wide"><span class="label">رابط صورة المؤسس</span><div class="image-field"><input id="gFounderAvatar" class="field" type="url"><img id="previewFounder" class="preview" alt=""></div></label>
+<label class="wide checkbox-line"><input id="gActive" type="checkbox" checked> النقابة مفعّلة</label>
+</div><div id="guildFormError" class="notice error hidden" style="margin-top:13px"></div></div>
+<div class="modal-actions"><button id="saveGuildBtn" class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><button class="btn btn-soft" type="button" data-close="guildModal">إلغاء</button></div></form></div></div>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal"><div class="modal-box"><div class="modal-head"><h3 id="productModalTitle">منتج</h3><button class="close-x" data-close="productModal"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="productForm"><div class="modal-body"><div class="form-grid">
+<label class="wide"><span class="label">عنوان المنتج</span><input id="pTitle" class="field" required maxlength="120"></label>
+<label class="wide"><span class="label">الوصف</span><textarea id="pDesc" class="field"></textarea></label>
+<label><span class="label">السعر</span><input id="pPrice" class="field" type="number" min="0" step="0.01" required></label>
+<label><span class="label">السعر قبل الخصم (اختياري)</span><input id="pCompareAtPrice" class="field" type="number" min="0" step="0.01"></label>
+<label><span class="label">العملة</span><select id="pCurrency" class="field"><option value="SAR">SAR</option><option value="EGP">EGP</option><option value="USD">USD</option><option value="AED">AED</option></select></label>
+<label><span class="label">الفئة</span><input id="pCategory" class="field" placeholder="ملابس"></label>
+<label><span class="label">المخزون</span><input id="pStock" class="field" type="number" min="0" value="0"></label>
+<label><span class="label">SKU</span><input id="pSku" class="field"></label>
+<label><span class="label">ترتيب العرض</span><input id="pSortOrder" class="field" type="number" value="0"></label>
+<label class="wide"><span class="label">رابط الصورة</span><div class="image-field"><input id="pImage" class="field" type="url"><img id="pPreview" class="preview" alt=""></div></label>
+<label class="checkbox-line"><input id="pActive" type="checkbox" checked> مفعّل</label>
+<label class="checkbox-line"><input id="pFeatured" type="checkbox"> مميز</label>
+</div><div id="productFormError" class="notice error hidden" style="margin-top:13px"></div></div>
+<div class="modal-actions"><button id="saveProductBtn" class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><button class="btn btn-soft" type="button" data-close="productModal">إلغاء</button></div></form></div></div>
+
+<!-- COUPON MODAL -->
+<div id="couponModal" class="modal"><div class="modal-box" style="max-width:560px"><div class="modal-head"><h3 id="couponModalTitle">كوبون</h3><button class="close-x" data-close="couponModal"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="couponForm"><div class="modal-body"><div class="form-grid">
+<label class="wide"><span class="label">الكود</span><input id="cCode" class="field" required placeholder="EREBUS10"></label>
+<label><span class="label">النوع</span><select id="cType" class="field"><option value="percentage">نسبة مئوية</option><option value="fixed">مبلغ ثابت</option></select></label>
+<label><span class="label">القيمة</span><input id="cValue" class="field" type="number" min="0" step="0.01" required></label>
+<label><span class="label">الحد الأدنى للطلب</span><input id="cMinOrder" class="field" type="number" min="0" value="0"></label>
+<label><span class="label">الحد الأقصى للاستخدامات</span><input id="cMaxUses" class="field" type="number" min="0" value="0"></label>
+<label class="wide checkbox-line"><input id="cActive" type="checkbox" checked> الكوبون مفعّل</label>
+</div><div id="couponFormError" class="notice error hidden" style="margin-top:13px"></div></div>
+<div class="modal-actions"><button id="saveCouponBtn" class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><button class="btn btn-soft" type="button" data-close="couponModal">إلغاء</button></div></form></div></div>
+
+<!-- ANNOUNCEMENT MODAL -->
+<div id="announcementModal" class="modal"><div class="modal-box" style="max-width:560px"><div class="modal-head"><h3 id="announcementModalTitle">إعلان</h3><button class="close-x" data-close="announcementModal"><i class="fa-solid fa-xmark"></i></button></div>
+<form id="announcementForm"><div class="modal-body"><div class="form-grid">
+<label class="wide"><span class="label">العنوان</span><input id="aTitle" class="field" required maxlength="120"></label>
+<label class="wide"><span class="label">النص</span><textarea id="aBody" class="field"></textarea></label>
+<label><span class="label">النوع</span><select id="aType" class="field"><option value="info">معلومات</option><option value="success">نجاح</option><option value="warning">تحذير</option><option value="danger">خطر</option></select></label>
+<label class="checkbox-line"><input id="aActive" type="checkbox" checked> نشط</label>
+</div><div id="announcementFormError" class="notice error hidden" style="margin-top:13px"></div></div>
+<div class="modal-actions"><button id="saveAnnouncementBtn" class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><button class="btn btn-soft" type="button" data-close="announcementModal">إلغاء</button></div></form></div></div>
+
+<!-- ORDER MODAL -->
+<div id="orderModal" class="modal"><div class="modal-box"><div class="modal-head"><h3 id="orderModalTitle">الطلب</h3><button class="close-x" data-close="orderModal"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="orderDetails"></div><div class="modal-actions"><button class="btn btn-soft" type="button" data-close="orderModal">إغلاق</button></div></div></div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getFirestore, collection, doc, getDoc, getDocs, onSnapshot, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+/* ⚠️ املأ هذه القيم من Firebase Console → Project Settings */
+const firebaseConfig = {
+  apiKey: 'PASTE_API_KEY',
+  authDomain: 'PASTE.firebaseapp.com',
+  projectId: 'PASTE_PROJECT_ID',
+  messagingSenderId: 'PASTE_SENDER_ID',
+  appId: 'PASTE_APP_ID'
+};
+const ADMIN_UIDS = ['CmLv5DwsewcA6I8DPHWI75tYyzm1'];
+const CURRENCY = 'SAR';
+
+const state = { guilds: [], products: [], orders: [], members: [], coupons: [], announcements: [], requests: [], siteContent: null, unsubscribers: [] };
+
+const $ = id => document.getElementById(id);
+const $$ = sel => document.querySelectorAll(sel);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => { try { const x = new URL(String(u)); return ['http:','https:'].includes(x.protocol) ? x.href : ''; } catch { return ''; } };
+const defaultImg = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"><rect width="100%" height="100%" fill="#20202b"/><text x="50%" y="54%" text-anchor="middle" fill="#9d4edd" font-size="12" font-family="sans-serif">Erebus</text></svg>');
+const imgUrl = u => safeUrl(u) || defaultImg;
+const fmtMoney = (n, c) => `${Number(n||0).toLocaleString('ar-EG')} ${c||CURRENCY}`;
+const fmtNum = n => Number(n||0).toLocaleString('ar-EG');
+const fmtDate = v => { try { const d = v?.toDate ? v.toDate() : new Date(v); return isNaN(d.getTime()) ? '—' : new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short'}).format(d); } catch { return '—'; } };
+let toastTimer;
+function toast(msg, type='') { const el = $('toast'); el.textContent = msg; el.className = 'toast show ' + type; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3500); }
+function setBusy(btn, busy, label='جارٍ الحفظ') { if (!btn) return; btn.disabled = busy; if (busy) { btn.dataset.old = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + label; } else if (btn.dataset.old) { btn.innerHTML = btn.dataset.old; delete btn.dataset.old; } }
+function errText(e) { const code = e?.code || ''; const map = { 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد مستخدم.','auth/wrong-password':'كلمة المرور خاطئة.','auth/too-many-requests':'محاولات كثيرة، انتظر.','auth/invalid-email':'بريد غير صالح.','auth/network-request-failed':'تعذر الاتصال.','permission-denied':'تم رفض الإجراء. تحقق من UID والقواعد.','auth/unauthorized-domain':'النطاق غير مصرح. أضفه في Authorized domains.' }; return map[code] || e?.message || 'حدث خطأ.'; }
+function showLoginError(msg) { $('loginError').textContent = msg; $('loginError').classList.remove('hidden'); }
+
+let app, auth, db;
+const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('PASTE');
+if (!isConfigured) { $('configWarning').textContent = '⚠️ لم يتم إعداد Firebase. عدّل firebaseConfig في الكود.'; $('configWarning').classList.remove('hidden'); $('loginBtn').disabled = true; }
+else { try { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); } catch (e) { $('configWarning').textContent = 'خطأ: ' + e.message; $('configWarning').classList.remove('hidden'); $('loginBtn').disabled = true; } }
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('loginError').classList.add('hidden');
+  if (!auth) { showLoginError('Firebase غير مربوط'); return; }
+  const b = $('loginBtn'); setBusy(b, true, 'جارٍ التحقق');
+  try { await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPassword').value); }
+  catch (e) { showLoginError(errText(e)); }
+  finally { setBusy(b, false); }
+});
+
+if (auth) {
+  onAuthStateChanged(auth, user => {
+    if (!user) { $('loginView').classList.remove('hidden'); $('appView').classList.add('hidden'); stopListeners(); return; }
+    if (!ADMIN_UIDS.includes(user.uid)) { signOut(auth); showLoginError('هذا الحساب ليس مديراً. أضف UID إلى ADMIN_UIDS.'); return; }
+    $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
+    $('adminEmail').textContent = user.email || user.uid;
+    startListeners();
+  });
+}
+
+function startListeners() {
+  stopListeners();
+  const u = state.unsubscribers;
+  u.push(onSnapshot(collection(db,'guilds'), s => { state.guilds = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0)); renderGuilds(); renderDashboard(); }, e=>toast('نقابات: '+errText(e),'error')));
+  u.push(onSnapshot(collection(db,'products'), s => { state.products = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)); renderProducts(); renderDashboard(); }, e=>toast('منتجات: '+errText(e),'error')));
+  u.push(onSnapshot(collection(db,'orders'), s => { state.orders = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)); renderOrders(); renderDashboard(); }, e=>toast('طلبات: '+errText(e),'error')));
+  u.push(onSnapshot(collection(db,'members'), s => { state.members = s.docs.map(d=>({uid:d.id,...d.data()})); renderMembers(); renderDashboard(); }, e=>toast('أعضاء: '+errText(e),'error')));
+  u.push(onSnapshot(collection(db,'coupons'), s => { state.coupons = s.docs.map(d=>({id:d.id,...d.data()})); renderCoupons(); renderDashboard(); }, e=>toast('كوبونات: '+errText(e),'error')));
+  u.push(onSnapshot(collection(db,'announcements'), s => { state.announcements = s.docs.map(d=>({id:d.id,...d.data()})); renderAnnouncements(); }, e=>toast('إعلانات: '+errText(e),'error')));
+  u.push(onSnapshot(collection(db,'requests'), s => { state.requests = s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)); renderRequests(); renderDashboard(); }, e=>toast('طلبات: '+errText(e),'error')));
+  u.push(onSnapshot(doc(db,'siteContent','main'), s => { state.siteContent = s.exists() ? s.data() : null; fillContentForm(state.siteContent || DEFAULT_CONTENT); }, e=>toast('محتوى: '+errText(e),'error')));
+}
+function stopListeners() { state.unsubscribers.forEach(fn=>{try{fn()}catch{}}); state.unsubscribers = []; }
+
+$('signOutBtn').addEventListener('click', async () => { if (auth) await signOut(auth); });
+
+const pageTitles = { dashboard:'لوحة التحكم', products:'المنتجات', orders:'الطلبات', coupons:'كوبونات الخصم', guilds:'النقابات', members:'الأعضاء', requests:'طلبات الانضمام', content:'محتوى الموقع', announcements:'الإعلانات', setup:'إعداد الربط' };
+function switchPage(name) { $$('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name)); $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name)); $('topPageTitle').textContent = pageTitles[name]||'الإدارة'; $('sidebar').classList.remove('mobile-open'); if (name==='content') fillContentForm(state.siteContent || DEFAULT_CONTENT); }
+$$('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$('menuBtn').addEventListener('click', ()=>$('sidebar').classList.toggle('mobile-open'));
+$('refreshBtn').addEventListener('click', ()=>{ startListeners(); toast('تم التحديث'); });
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('open')));
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.modal.open').forEach(m=>m.classList.remove('open')); });
+
+function statusLabel(s) { return { pending:'قيد الانتظار', processing:'قيد التجهيز', shipped:'تم الشحن', delivered:'تم التسليم', cancelled:'ملغي' }[s] || s || 'قيد الانتظار'; }
+
+function renderDashboard() {
+  const activeGuilds = state.guilds.filter(g=>g.active!==false);
+  const pendingOrders = state.orders.filter(o=>o.status==='pending' || !o.status);
+  const pendingReqs = state.requests.filter(r=>(r.status||'pending')==='pending');
+  const revenue = state.orders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(Number(o.total)||0),0);
+  const activeProducts = state.products.filter(p=>p.active!==false);
+  $('statProducts').textContent = fmtNum(activeProducts.length);
+  $('statOrders').textContent = fmtNum(state.orders.length);
+  $('statRevenue').textContent = fmtMoney(revenue);
+  $('statMembers').textContent = fmtNum(state.members.length);
+  $('statGuilds').textContent = fmtNum(activeGuilds.length);
+  $('statPendingOrders').textContent = fmtNum(pendingOrders.length);
+  $('statPendingRequests').textContent = fmtNum(pendingReqs.length);
+  $('statTotalCoupons').textContent = fmtNum(state.coupons.filter(c=>c.active).length);
+  $('ordersBadge').textContent = fmtNum(pendingOrders.length);
+  $('ordersBadge').classList.toggle('hidden', pendingOrders.length===0);
+  $('pendingBadge').textContent = fmtNum(pendingReqs.length);
+  $('pendingBadge').classList.toggle('hidden', pendingReqs.length===0);
+  $('recentOrders').innerHTML = state.orders.slice(0,5).map(o=>`<div class="list-row"><div style="width:44px;height:44px;border-radius:10px;background:var(--primary-glow);color:var(--primary2);display:grid;place-items:center"><i class="fa-solid fa-receipt"></i></div><div class="row-main"><strong>#${esc(o.orderNumber||o.id.slice(0,8))} · ${esc(o.customerName||'—')}</strong><small>${fmtMoney(o.total,o.currency)} · ${statusLabel(o.status)}</small></div><span class="badge ${o.status||'pending'}">${statusLabel(o.status)}</span></div>`).join('') || '<div class="empty"><i class="fa-regular fa-folder-open"></i>لا توجد طلبات بعد</div>';
+  $('recentGuilds').innerHTML = activeGuilds.slice(0,5).map(g=>`<div class="list-row"><img src="${esc(imgUrl(g.poster||g.cover))}" onerror="this.src='${defaultImg}'" alt=""><div class="row-main"><strong>${esc(g.title||g.id)}</strong><small>${fmtNum(g.members)} عضو</small></div></div>`).join('') || '<div class="empty">لا توجد نقابات</div>';
+}
+
+/* PRODUCTS */
+function renderProducts() {
+  const q = ($('productSearch')?.value||'').toLowerCase(); const filter = $('productFilter')?.value||'all';
+  const rows = state.products.filter(p=>{ const mQ = !q || `${p.title} ${p.sku} ${p.category}`.toLowerCase().includes(q); const mF = filter==='all' || (filter==='active'&&p.active!==false) || (filter==='inactive'&&p.active===false) || (filter==='lowstock'&&Number(p.stock)<5); return mQ && mF; });
+  $('productTable').innerHTML = rows.map(p=>`<tr><td><div class="item-cell"><img src="${esc(imgUrl(p.image))}" class="product-thumb" onerror="this.src='${defaultImg}'" alt=""><div><strong>${esc(p.title||'—')}</strong><small>${esc(p.sku||p.id.slice(0,8))}</small></div></div></td><td>${esc(p.category||'—')}</td><td>${fmtMoney(p.price,p.currency)}</td><td>${fmtNum(p.stock)}</td><td><span class="badge ${p.active!==false?'on':'off'}">${p.active!==false?'مفعّل':'متوقف'}</span></td><td><div class="row-actions"><button class="btn btn-soft btn-sm" data-edit-product="${esc(p.id)}"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-sm" data-del-product="${esc(p.id)}"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
+  $('productEmpty').classList.toggle('hidden', rows.length>0);
+  $('productTable').querySelectorAll('[data-edit-product]').forEach(b=>b.addEventListener('click',()=>openProductModal(b.dataset.editProduct)));
+  $('productTable').querySelectorAll('[data-del-product]').forEach(b=>b.addEventListener('click',()=>delProduct(b.dataset.delProduct)));
+}
+$('productSearch')?.addEventListener('input', renderProducts);
+$('productFilter')?.addEventListener('change', renderProducts);
+$('newProductBtn').addEventListener('click', ()=>openProductModal());
+
+let editingProductId = null;
+function openProductModal(id=null) {
+  editingProductId = id; const p = id ? state.products.find(x=>x.id===id) : null;
+  $('productModalTitle').textContent = p ? 'تعديل: '+(p.title||'') : 'منتج جديد';
+  $('productForm').reset();
+  $('pTitle').value=p?.title||''; $('pDesc').value=p?.description||''; $('pPrice').value=p?.price??0;
+  $('pCompareAtPrice').value=p?.compareAtPrice??''; $('pCurrency').value=p?.currency||CURRENCY;
+  $('pCategory').value=p?.category||''; $('pStock').value=p?.stock??0; $('pSku').value=p?.sku||'';
+  $('pImage').value=p?.image||''; $('pPreview').src=imgUrl(p?.image);
+  $('pActive').checked=p?.active!==false; $('pFeatured').checked=p?.featured===true;
+  $('pSortOrder').value=p?.sortOrder??0;
+  $('productFormError').classList.add('hidden'); $('productModal').classList.add('open');
+}
+$('pImage')?.addEventListener('input',()=>$('pPreview').src=imgUrl($('pImage').value));
+$('productForm')?.addEventListener('submit', async e=>{
+  e.preventDefault(); const btn=$('saveProductBtn'), errBox=$('productFormError'); errBox.classList.add('hidden'); setBusy(btn,true);
+  try {
+    const data = { title:$('pTitle').value.trim(), description:$('pDesc').value.trim(), price:Number($('pPrice').value)||0, compareAtPrice:$('pCompareAtPrice').value?Number($('pCompareAtPrice').value):null, currency:$('pCurrency').value, category:$('pCategory').value.trim(), stock:Number($('pStock').value)||0, sku:$('pSku').value.trim(), image:$('pImage').value.trim(), active:$('pActive').checked, featured:$('pFeatured').checked, sortOrder:Number($('pSortOrder').value)||0, updatedAt:serverTimestamp() };
+    if (!data.title) throw new Error('العنوان مطلوب');
+    if (editingProductId) { await updateDoc(doc(db,'products',editingProductId), data); } else { await setDoc(doc(collection(db,'products')), { ...data, createdAt:serverTimestamp() }); }
+    $('productModal').classList.remove('open'); toast(editingProductId?'تم التحديث':'تم الإنشاء','success');
+  } catch (err) { errBox.textContent = errText(err); errBox.classList.remove('hidden'); } finally { setBusy(btn,false); }
+});
+async function delProduct(id) { const p = state.products.find(x=>x.id===id); if (!confirm(`حذف "${p?.title}"؟`)) return; try { await deleteDoc(doc(db,'products',id)); toast('تم الحذف','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }
+
+/* ORDERS */
+function renderOrders() {
+  const filter=$('orderFilter')?.value||'all'; const q=($('orderSearch')?.value||'').toLowerCase();
+  const rows = state.orders.filter(o=>{ const mF=filter==='all'||o.status===filter; const mQ=!q||`${o.orderNumber} ${o.customerName} ${o.customerEmail} ${o.customerPhone}`.toLowerCase().includes(q); return mF&&mQ; });
+  $('orderTable').innerHTML = rows.map(o=>`<tr><td><strong>#${esc(o.orderNumber||o.id.slice(0,8))}</strong></td><td>${esc(o.customerName||'—')}</td><td>${fmtMoney(o.total,o.currency)}</td><td><span class="badge ${o.status||'pending'}">${statusLabel(o.status)}</span></td><td>${fmtDate(o.createdAt)}</td><td><div class="row-actions"><button class="btn btn-soft btn-sm" data-view-order="${esc(o.id)}"><i class="fa-solid fa-eye"></i></button><button class="btn btn-danger btn-sm" data-del-order="${esc(o.id)}"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
+  $('orderEmpty').classList.toggle('hidden',rows.length>0);
+  $('orderTable').querySelectorAll('[data-view-order]').forEach(b=>b.addEventListener('click',()=>openOrderModal(b.dataset.viewOrder)));
+  $('orderTable').querySelectorAll('[data-del-order]').forEach(b=>b.addEventListener('click',()=>delOrder(b.dataset.delOrder)));
+}
+$('orderFilter')?.addEventListener('change', renderOrders);
+$('orderSearch')?.addEventListener('input', renderOrders);
+async function openOrderModal(id) {
+  const o = state.orders.find(x=>x.id===id); if (!o) return;
+  $('orderModalTitle').textContent = 'الطلب #'+(o.orderNumber||o.id.slice(0,8));
+  $('orderDetails').innerHTML = `<div class="form-grid"><div><strong>العميل:</strong> ${esc(o.customerName||'—')}</div><div><strong>البريد:</strong> ${esc(o.customerEmail||'—')}</div><div><strong>الهاتف:</strong> ${esc(o.customerPhone||'—')}</div><div><strong>العنوان:</strong> ${esc(o.customerAddress||'—')}</div><div><strong>الدفع:</strong> ${esc(o.paymentMethod||'—')}</div><div><strong>الحالة:</strong> <span class="badge ${o.status||'pending'}">${statusLabel(o.status)}</span></div><div><strong>التاريخ:</strong> ${fmtDate(o.createdAt)}</div><div><strong>ملاحظات:</strong> ${esc(o.notes||'—')}</div></div><hr style="border-color:var(--line);margin:16px 0"><h4 style="margin:0 0 12px">المنتجات</h4><div class="list">${(o.items||[]).map(it=>`<div class="list-row"><img src="${esc(imgUrl(it.image))}" onerror="this.src='${defaultImg}'" alt=""><div class="row-main"><strong>${esc(it.title||'—')}</strong><small>${fmtMoney(it.price,o.currency)} × ${it.quantity}</small></div></div>`).join('')||'<div class="empty">لا توجد منتجات</div>'}</div><hr style="border-color:var(--line);margin:16px 0"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>المجموع الفرعي:</span><span>${fmtMoney(o.subtotal,o.currency)}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>الخصم:</span><span>-${fmtMoney(o.discount,o.currency)}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>الشحن:</span><span>${fmtMoney(o.shipping,o.currency)}</span></div><div style="display:flex;justify-content:space-between;font-size:1.15rem;margin-top:8px;color:var(--primary2)"><strong>الإجمالي:</strong><strong>${fmtMoney(o.total,o.currency)}</strong></div><hr style="border-color:var(--line);margin:16px 0"><h4 style="margin:0 0 12px">تحديث الحالة</h4><div class="row-actions">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<button class="btn btn-sm ${o.status===s?'btn-primary':'btn-soft'}" data-order-status="${s}" data-order-id="${esc(o.id)}">${statusLabel(s)}</button>`).join('')}</div>`;
+  $('orderDetails').querySelectorAll('[data-order-status]').forEach(b=>b.addEventListener('click', async ()=>{
+    try { await updateDoc(doc(db,'orders',b.dataset.orderId),{ status:b.dataset.orderStatus, updatedAt:serverTimestamp() }); toast('تم التحديث','success'); openOrderModal(b.dataset.orderId); } catch(e) { toast('تعذر: '+errText(e),'error'); }
+  }));
+  $('orderModal').classList.add('open');
+}
+async function delOrder(id) { if (!confirm('حذف الطلب؟')) return; try { await deleteDoc(doc(db,'orders',id)); toast('تم الحذف','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }
+
+/* COUPONS */
+function renderCoupons() {
+  $('couponTable').innerHTML = state.coupons.map(c=>`<tr><td><strong style="color:var(--primary2)">${esc(c.code)}</strong></td><td>${c.type==='percentage'?c.value+'%':fmtMoney(c.value,CURRENCY)}</td><td>${fmtNum(c.usedCount)} / ${c.maxUses||'∞'}</td><td>${c.expiresAt?fmtDate(c.expiresAt):'—'}</td><td><span class="badge ${c.active?'on':'off'}">${c.active?'مفعّل':'متوقف'}</span></td><td><div class="row-actions"><button class="btn btn-soft btn-sm" data-edit-coupon="${esc(c.id)}"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-sm" data-del-coupon="${esc(c.id)}"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
+  $('couponEmpty').classList.toggle('hidden', state.coupons.length>0);
+  $('couponTable').querySelectorAll('[data-edit-coupon]').forEach(b=>b.addEventListener('click',()=>openCouponModal(b.dataset.editCoupon)));
+  $('couponTable').querySelectorAll('[data-del-coupon]').forEach(b=>b.addEventListener('click',()=>delCoupon(b.dataset.delCoupon)));
+}
+$('newCouponBtn').addEventListener('click',()=>openCouponModal());
+let editingCouponId = null;
+function openCouponModal(id=null) {
+  editingCouponId=id; const c=id?state.coupons.find(x=>x.id===id):null;
+  $('couponModalTitle').textContent=c?'تعديل الكوبون':'كوبون جديد';
+  $('couponForm').reset();
+  $('cCode').value=c?.code||''; $('cType').value=c?.type||'percentage'; $('cValue').value=c?.value??'';
+  $('cMinOrder').value=c?.minOrder??0; $('cMaxUses').value=c?.maxUses??0; $('cActive').checked=c?.active!==false;
+  $('couponFormError').classList.add('hidden'); $('couponModal').classList.add('open');
+}
+$('couponForm')?.addEventListener('submit', async e=>{
+  e.preventDefault(); const btn=$('saveCouponBtn'), errBox=$('couponFormError'); errBox.classList.add('hidden'); setBusy(btn,true);
+  try {
+    const data = { code:$('cCode').value.trim().toUpperCase(), type:$('cType').value, value:Number($('cValue').value)||0, minOrder:Number($('cMinOrder').value)||0, maxUses:Number($('cMaxUses').value)||0, usedCount:editingCouponId?(state.coupons.find(x=>x.id===editingCouponId)?.usedCount||0):0, active:$('cActive').checked, updatedAt:serverTimestamp() };
+    if (!data.code) throw new Error('الكود مطلوب');
+    if (editingCouponId) await updateDoc(doc(db,'coupons',editingCouponId),data); else await setDoc(doc(collection(db,'coupons')),{...data,createdAt:serverTimestamp()});
+    $('couponModal').classList.remove('open'); toast('تم الحفظ','success');
+  } catch(err) { errBox.textContent=errText(err); errBox.classList.remove('hidden'); } finally { setBusy(btn,false); }
+});
+async function delCoupon(id) { if (!confirm('حذف الكوبون؟')) return; try { await deleteDoc(doc(db,'coupons',id)); toast('تم','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }
+
+/* GUILDS */
+function renderGuilds() {
+  const q=($('guildSearch')?.value||'').toLowerCase(); const filter=$('guildFilter')?.value||'all';
+  const rows = state.guilds.filter(g=>(filter==='all'||g.gender===filter)&&(!q||`${g.title} ${g.founder?.name}`.toLowerCase().includes(q)));
+  $('guildTable').innerHTML = rows.map(g=>`<tr><td><div class="item-cell"><img src="${esc(imgUrl(g.poster||g.cover))}" class="product-thumb" onerror="this.src='${defaultImg}'" alt=""><div><strong>${esc(g.title||'—')}</strong><small>${esc(g.id)}</small></div></div></td><td><span class="badge ${g.gender}">${g.gender==='girls'?'بنات':g.gender==='mixed'?'مختلط':'شباب'}</span></td><td>${fmtNum(g.members)}</td><td><span class="badge ${g.active===false?'off':'on'}">${g.active===false?'متوقف':'مفعّل'}</span></td><td><div class="row-actions"><button class="btn btn-soft btn-sm" data-edit-guild="${esc(g.id)}"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-sm" data-del-guild="${esc(g.id)}"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
+  $('guildEmpty').classList.toggle('hidden', rows.length>0);
+  $('guildTable').querySelectorAll('[data-edit-guild]').forEach(b=>b.addEventListener('click',()=>openGuildModal(b.dataset.editGuild)));
+  $('guildTable').querySelectorAll('[data-del-guild]').forEach(b=>b.addEventListener('click',()=>delGuild(b.dataset.delGuild)));
+}
+$('guildSearch')?.addEventListener('input', renderGuilds);
+$('guildFilter')?.addEventListener('change', renderGuilds);
+$('newGuildBtn').addEventListener('click',()=>openGuildModal());
+let editingGuildId=null;
+function openGuildModal(id=null) {
+  editingGuildId=id; const g=id?state.guilds.find(x=>x.id===id):null;
+  $('guildModalTitle').textContent=g?'تعديل '+(g.title||''):'نقابة جديدة';
+  $('guildForm').reset(); $('gId').disabled=!!g;
+  $('gId').value=g?.id||''; $('gTitle').value=g?.title||''; $('gGender').value=g?.gender||'boys';
+  $('gMembers').value=g?.members??0; $('gFounded').value=g?.founded||'';
+  $('gDesc').value=g?.desc||''; $('gRules').value=g?.rules||'';
+  $('gCover').value=g?.cover||''; $('gPoster').value=g?.poster||''; $('gWhatsapp').value=g?.whatsapp||'';
+  $('gFounderName').value=g?.founder?.name||''; $('gFounderTitle').value=g?.founder?.title||''; $('gFounderAvatar').value=g?.founder?.avatar||'';
+  $('gActive').checked=g?.active!==false;
+  $('previewCover').src=imgUrl(g?.cover); $('previewPoster').src=imgUrl(g?.poster); $('previewFounder').src=imgUrl(g?.founder?.avatar);
+  $('guildFormError').classList.add('hidden'); $('guildModal').classList.add('open');
+}
+$('gTitle')?.addEventListener('input',()=>{ if(editingGuildId)return; const slug=$('gTitle').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); if(slug) $('gId').value=slug; });
+[['gCover','previewCover'],['gPoster','previewPoster'],['gFounderAvatar','previewFounder']].forEach(([i,p])=>$(i)?.addEventListener('input',()=>$(p).src=imgUrl($(i).value)));
+$('guildForm')?.addEventListener('submit', async e=>{
+  e.preventDefault(); const btn=$('saveGuildBtn'), errBox=$('guildFormError'); errBox.classList.add('hidden'); setBusy(btn,true);
+  try {
+    const id = editingGuildId || $('gId').value.trim();
+    if (!/^[a-z0-9_-]{2,40}$/.test(id)) throw new Error('المعرف غير صالح');
+    const data = { title:$('gTitle').value.trim(), gender:$('gGender').value, members:Number($('gMembers').value)||0, founded:$('gFounded').value.trim(), desc:$('gDesc').value.trim(), rules:$('gRules').value.trim(), cover:$('gCover').value.trim(), poster:$('gPoster').value.trim(), whatsapp:$('gWhatsapp').value.trim(), founder:{ name:$('gFounderName').value.trim(), title:$('gFounderTitle').value.trim(), avatar:$('gFounderAvatar').value.trim() }, active:$('gActive').checked, updatedAt:serverTimestamp() };
+    if (!data.title) throw new Error('العنوان مطلوب');
+    if (editingGuildId) await updateDoc(doc(db,'guilds',editingGuildId),data); else await setDoc(doc(db,'guilds',id),{...data,createdAt:serverTimestamp()});
+    $('guildModal').classList.remove('open'); toast('تم الحفظ','success');
+  } catch(err) { errBox.textContent=errText(err); errBox.classList.remove('hidden'); } finally { setBusy(btn,false); }
+});
+async function delGuild(id) { if (!confirm('حذف النقابة؟')) return; try { await deleteDoc(doc(db,'guilds',id)); toast('تم','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }
+
+/* MEMBERS */
+function renderMembers() {
+  const q=($('memberSearch')?.value||'').toLowerCase();
+  const rows = state.members.filter(m=>!q||`${m.uid} ${m.guildId} ${m.email||''}`.toLowerCase().includes(q));
+  $('memberTable').innerHTML = rows.map(m=>{ const guild=state.guilds.find(g=>g.id===m.guildId); return `<tr><td><div class="item-cell"><div style="width:40px;height:40px;border-radius:50%;background:var(--primary-glow);color:var(--primary2);display:grid;place-items:center;font-weight:700">${esc((m.email||m.uid||'?')[0].toUpperCase())}</div><div><strong>${esc(m.email||'زائر مجهول')}</strong><small style="font-family:monospace;font-size:.75rem">${esc(m.uid.slice(0,16))}…</small></div></div></td><td>${esc(guild?.title||m.guildId||'—')}</td><td>${fmtDate(m.joinedAt)}</td><td><span class="badge ${m.active!==false?'on':'off'}">${m.active!==false?'نشط':'متوقف'}</span></td><td><div class="row-actions"><button class="btn btn-danger btn-sm" data-kick-member="${esc(m.uid)}"><i class="fa-solid fa-user-minus"></i></button></div></td></tr>`; }).join('');
+  $('memberEmpty').classList.toggle('hidden', rows.length>0);
+  $('memberTable').querySelectorAll('[data-kick-member]').forEach(b=>b.addEventListener('click',()=>kickMember(b.dataset.kickMember)));
+}
+$('memberSearch')?.addEventListener('input', renderMembers);
+async function kickMember(uid) { if (!confirm('إزالة العضو؟')) return; try { await deleteDoc(doc(db,'members',uid)); toast('تم الإزالة','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }
+
+/* REQUESTS */
+function renderRequests() {
+  const list = $('requestsList');
+  if (!state.requests.length) { list.innerHTML = '<div class="empty"><i class="fa-regular fa-folder-open"></i>لا توجد طلبات</div>'; return; }
+  list.innerHTML = state.requests.map(r=>`<article class="req-card"><div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><strong>${esc(r.name||'بدون اسم')}</strong><span class="badge ${r.status==='approved'?'on':r.status==='rejected'?'off':'pending'}">${r.status==='approved'?'مقبول':r.status==='rejected'?'مرفوض':'قيد المراجعة'}</span></div><div class="muted small">${r.email?`<i class="fa-regular fa-envelope"></i> ${esc(r.email)} · `:''}${esc(r.guildName||r.guildId||'—')} · ${fmtDate(r.createdAt)}</div>${r.note?`<p class="muted small" style="margin:8px 0 0">${esc(r.note)}</p>`:''}</div><div class="row-actions">${r.status!=='approved'?`<button class="btn btn-good btn-sm" data-request-action="approved" data-request-id="${esc(r.id)}">قبول</button>`:''}${r.status!=='rejected'?`<button class="btn btn-danger btn-sm" data-request-action="rejected" data-request-id="${esc(r.id)}">رفض</button>`:''}</div></article>`).join('');
+  list.querySelectorAll('[data-request-action]').forEach(b=>b.addEventListener('click', async ()=>{ try { await updateDoc(doc(db,'requests',b.dataset.requestId),{ status:b.dataset.requestAction, updatedAt:serverTimestamp() }); toast('تم','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }));
+}
+
+/* ANNOUNCEMENTS */
+function renderAnnouncements() {
+  $('announcementTable').innerHTML = state.announcements.map(a=>`<tr><td><strong>${esc(a.title)}</strong></td><td><span class="badge">${esc(a.type||'info')}</span></td><td><span class="badge ${a.active?'on':'off'}">${a.active?'نشط':'متوقف'}</span></td><td>${fmtDate(a.createdAt)}</td><td><div class="row-actions"><button class="btn btn-soft btn-sm" data-edit-announcement="${esc(a.id)}"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-sm" data-del-announcement="${esc(a.id)}"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
+  $('announcementEmpty').classList.toggle('hidden', state.announcements.length>0);
+  $('announcementTable').querySelectorAll('[data-edit-announcement]').forEach(b=>b.addEventListener('click',()=>openAnnouncementModal(b.dataset.editAnnouncement)));
+  $('announcementTable').querySelectorAll('[data-del-announcement]').forEach(b=>b.addEventListener('click',()=>delAnnouncement(b.dataset.delAnnouncement)));
+}
+$('newAnnouncementBtn').addEventListener('click',()=>openAnnouncementModal());
+let editingAnnouncementId=null;
+function openAnnouncementModal(id=null) {
+  editingAnnouncementId=id; const a=id?state.announcements.find(x=>x.id===id):null;
+  $('announcementModalTitle').textContent=a?'تعديل الإعلان':'إعلان جديد'; $('announcementForm').reset();
+  $('aTitle').value=a?.title||''; $('aBody').value=a?.body||''; $('aType').value=a?.type||'info'; $('aActive').checked=a?.active!==false;
+  $('announcementFormError').classList.add('hidden'); $('announcementModal').classList.add('open');
+}
+$('announcementForm')?.addEventListener('submit', async e=>{
+  e.preventDefault(); const btn=$('saveAnnouncementBtn'), errBox=$('announcementFormError'); errBox.classList.add('hidden'); setBusy(btn,true);
+  try {
+    const data = { title:$('aTitle').value.trim(), body:$('aBody').value.trim(), type:$('aType').value, active:$('aActive').checked, updatedAt:serverTimestamp() };
+    if (!data.title) throw new Error('العنوان مطلوب');
+    if (editingAnnouncementId) await updateDoc(doc(db,'announcements',editingAnnouncementId),data); else await setDoc(doc(collection(db,'announcements')),{...data,createdAt:serverTimestamp()});
+    $('announcementModal').classList.remove('open'); toast('تم الحفظ','success');
+  } catch(err) { errBox.textContent=errText(err); errBox.classList.remove('hidden'); } finally { setBusy(btn,false); }
+});
+async function delAnnouncement(id) { if (!confirm('حذف الإعلان؟')) return; try { await deleteDoc(doc(db,'announcements',id)); toast('تم','success'); } catch(e) { toast('تعذر: '+errText(e),'error'); } }
+
+/* CONTENT */
+const DEFAULT_CONTENT = { heroTitle:'إيريبوس', heroSub:'EREBUS · KINGDOM OF EREBUS', heroDescription:'مملكة إيريبوس — مساحة أنيقة تجمع عشاق الأنمي في نقابات مستقلة ومحمية.', membersTotal:0, supportHours:24, foundedYear:2025, guildHeading:'نقابات إيريبوس', ctaTitle:'هل أنت مستعد للانضمام؟', ctaDescription:'اختر نقابتك وابدأ رحلتك.', features:[{title:'خصوصية تامة',description:'نقابات محمية.',icon:'fa-shield-halved'},{title:'تنظيم محكم',description:'قنوات منظمة.',icon:'fa-layer-group'}], faqs:[{question:'كيف أنضم؟',answer:'اضغط على البطاقة.'}], rules:['احترام الأعضاء.'] };
+function fillContentForm(c) {
+  if (!c) c = DEFAULT_CONTENT;
+  $('cHeroTitle').value=c.heroTitle||''; $('cHeroSub').value=c.heroSub||''; $('cHeroDescription').value=c.heroDescription||'';
+  $('cMembers').value=c.membersTotal??0; $('cSupport').value=c.supportHours??24; $('cFounded').value=c.foundedYear??2025;
+  $('cGuildHeading').value=c.guildHeading||''; $('cCtaTitle').value=c.ctaTitle||''; $('cCtaDescription').value=c.ctaDescription||'';
+  $('cFeatures').value=(c.features||[]).map(f=>`${f.title} | ${f.description} | ${f.icon}`).join('\n');
+  $('cFaqs').value=(c.faqs||[]).map(f=>`${f.question} | ${f.answer}`).join('\n');
+  $('cRules').value=(c.rules||[]).join('\n');
+}
+$('contentForm')?.addEventListener('submit',e=>e.preventDefault());
+$('saveContentBtn')?.addEventListener('click', async ()=>{
+  const btn=$('saveContentBtn'); setBusy(btn,true);
+  try {
+    const parseLines = t => String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('|').map(x=>x.trim()));
+    const data = { heroTitle:$('cHeroTitle').value.trim(), heroSub:$('cHeroSub').value.trim(), heroDescription:$('cHeroDescription').value.trim(), membersTotal:Number($('cMembers').value)||0, supportHours:Number($('cSupport').value)||0, foundedYear:Number($('cFounded').value)||0, guildHeading:$('cGuildHeading').value.trim(), ctaTitle:$('cCtaTitle').value.trim(), ctaDescription:$('cCtaDescription').value.trim(), features:parseLines($('cFeatures').value).map(([title,description,icon])=>({title,description,icon})).filter(x=>x.title), faqs:parseLines($('cFaqs').value).map(([question,answer])=>({question,answer})).filter(x=>x.question), rules:$('cRules').value.split('\n').map(x=>x.trim()).filter(Boolean), updatedAt:serverTimestamp() };
+    await setDoc(doc(db,'siteContent','main'),data,{merge:true}); toast('تم الحفظ','success');
+  } catch(e) { toast('تعذر: '+errText(e),'error'); } finally { setBusy(btn,false); }
+});
+
+/* SEED */
+$('seedBtn')?.addEventListener('click', async ()=>{
+  if (!confirm('سيتم إنشاء بيانات افتراضية. متابعة؟')) return;
+  const btn=$('seedBtn'); setBusy(btn,true,'جارٍ الاستيراد');
+  try {
+    const guilds = [
+      { id:'knights', title:'نقابة الفرسان', gender:'boys', desc:'نقابة شبابية للأنمي.', rules:'الاحترام أولاً.', members:0, founded:'2024', poster:'', cover:'', whatsapp:'', founder:{name:'المؤسس',title:'الزعيم',avatar:''}, active:true, sortOrder:1 },
+      { id:'roses', title:'نقابة الزهرات', gender:'girls', desc:'نقابة للبنات.', rules:'الخصوصية أولاً.', members:0, founded:'2024', poster:'', cover:'', whatsapp:'', founder:{name:'المؤسسة',title:'القائدة',avatar:''}, active:true, sortOrder:2 }
+    ];
+    for (const g of guilds) { const {id,...data}=g; const ref=doc(db,'guilds',id); if (!(await getDoc(ref)).exists()) await setDoc(ref,{...data,createdAt:serverTimestamp()}); }
+    const prods = [
+      { title:'تيشيرت إيريبوس', description:'قطن عالي الجودة', price:89, currency:'SAR', category:'ملابس', stock:50, sku:'ERE-TS-01', image:'', active:true, featured:true, sortOrder:1 },
+      { title:'هودي إيريبوس', description:'شتوي دافئ', price:149, currency:'SAR', category:'ملابس', stock:30, sku:'ERE-HD-01', image:'', active:true, featured:true, sortOrder:2 },
+      { title:'بوستر أنمي', description:'جودة عالية', price:39, currency:'SAR', category:'ديكور', stock:100, sku:'ERE-PS-01', image:'', active:true, featured:false, sortOrder:3 }
+    ];
+    for (const p of prods) await setDoc(doc(collection(db,'products')),{...p,createdAt:serverTimestamp()});
+    await setDoc(doc(collection(db,'announcements')),{ title:'مرحباً بإيريبوس', body:'انطلقت المملكة!', type:'info', active:true, createdAt:serverTimestamp() });
+    const contentRef = doc(db,'siteContent','main');
+    if (!(await getDoc(contentRef)).exists()) await setDoc(contentRef,{...DEFAULT_CONTENT,createdAt:serverTimestamp()});
+    toast('تم الاستيراد ✅','success');
+  } catch(e) { toast('فشل: '+errText(e),'error'); } finally { setBusy(btn,false); }
+});
+
+$('copyRulesBtn')?.addEventListener('click', ()=>{
+  navigator.clipboard.writeText($('firestoreRules').textContent).then(()=>toast('تم النسخ','success')).catch(()=>toast('تعذر النسخ','error'));
+});
+</script>
+</body>
+</html>
