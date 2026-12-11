@@ -3,25 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b10">
+  <meta name="theme-color" content="#060609">
   <title>إدارة مملكة إيريبوس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800&family=Aref+Ruqaa:wght@700&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    :root{--bg:#0b0b10;--panel:#14141c;--panel2:#1b1b25;--line:rgba(255,255,255,.08);--gold:#c9a961;--gold2:#e6c988;--text:#f1f0f4;--muted:#9897a5;--green:#49b783;--red:#df6673;--blue:#76a8ef;--radius:16px;--shadow:0 18px 55px rgba(0,0,0,.3)}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(201,169,97,.09),transparent 34%),var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.84rem}.gold{color:var(--gold2)}
-    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(440px,100%);background:linear-gradient(160deg,#1b1b25,#121218);border:1px solid rgba(201,169,97,.2);border-radius:24px;padding:34px;box-shadow:var(--shadow)}.crest{width:66px;height:66px;margin:0 auto 16px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:700 32px 'Shippori Mincho B1',serif;box-shadow:0 0 28px #c9a9612b}.login-card h1{text-align:center;margin:0;font-size:1.6rem}.login-card>p{text-align:center;color:var(--muted);margin:6px 0 24px}.stack{display:grid;gap:14px}.label{display:block;color:#cccbd3;font-size:.9rem;margin-bottom:6px}.field{width:100%;background:#0e0e14;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none;transition:.2s}.field:focus{border-color:#c9a96199;box-shadow:0 0 0 3px #c9a9611b}.field::placeholder{color:#777684}textarea.field{min-height:110px;resize:vertical;line-height:1.65}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 15px;color:var(--text);font-weight:700;transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}.btn:disabled{opacity:.5;cursor:wait;transform:none}.btn-primary{color:#111;background:linear-gradient(135deg,var(--gold2),#b18d45)}.btn-soft{background:#ffffff0a;border-color:var(--line)}.btn-danger{background:#df667314;color:#ff9ca5;border-color:#df667333}.btn-good{background:#49b78317;color:#75d7a7;border-color:#49b78335}.btn-sm{padding:7px 10px;font-size:.84rem;border-radius:8px}.full{width:100%}.notice{border:1px solid #d6a74950;background:#c9a96112;color:#e8d6ad;padding:11px 13px;border-radius:10px;font-size:.9rem;line-height:1.6}.error{border-color:#df667355;background:#df667310;color:#ffabb1}.success{border-color:#49b78355;background:#49b78310;color:#8be0b6}.notice a{color:var(--gold2)}
-    .app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}.sidebar{background:#101016;border-left:1px solid var(--line);padding:21px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;border-bottom:1px solid var(--line)}.brand-mark{width:43px;height:43px;border:1px solid #c9a96199;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:700 21px 'Shippori Mincho B1',serif}.brand strong{display:block;font-size:1.03rem}.brand small{color:var(--muted);font-size:.76rem}.nav{padding-top:20px;display:grid;gap:6px}.nav button{border:0;background:transparent;color:#b4b3be;text-align:right;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button i{width:19px;color:#8a8997}.nav button:hover,.nav button.active{background:#c9a96118;color:var(--gold2)}.nav button.active i{color:var(--gold)}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0}.user-line{display:flex;align-items:center;gap:9px;font-size:.84rem;color:#ddd}.avatar{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#c9a96120;color:var(--gold2)}.side-actions{display:flex;gap:8px;margin-top:12px}.main{min-width:0}.topbar{min-height:75px;padding:15px 27px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:#0b0b10c9;position:sticky;top:0;z-index:8;backdrop-filter:blur(14px)}.top-title{display:flex;align-items:center;gap:12px}.top-title h1{font-size:1.25rem;margin:0}.top-title p{font-size:.82rem;color:var(--muted);margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:9px}.connection{font-size:.81rem;color:#8dd7ad;display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 11px #49b783}.content{max-width:1440px;margin:auto;padding:25px 27px 48px}.page{display:none}.page.active{display:block}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:21px}.page-heading h2{margin:0;font-size:1.35rem}.page-heading p{margin:5px 0 0;color:var(--muted);font-size:.92rem}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.stat-card,.card{background:linear-gradient(150deg,#181821,#131319);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px #00000016}.stat-card{padding:18px;display:flex;align-items:center;justify-content:space-between}.stat-card .number{font-size:1.8rem;font-weight:800;line-height:1.15}.stat-card .caption{color:var(--muted);font-size:.86rem;margin-top:5px}.stat-icon{width:46px;height:46px;border-radius:14px;background:#c9a96115;color:var(--gold2);display:grid;place-items:center;font-size:1.05rem}.grid-two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{padding:19px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card-head h3{margin:0;font-size:1.03rem}.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#ffffff03}.list-row img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#252530}.list-row .row-main{min-width:0;flex:1}.list-row strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list-row small{display:block;color:var(--muted);margin-top:3px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.guild-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.guild-toolbar .field{max-width:270px}.table-wrap{overflow-x:auto}.table{border-collapse:collapse;width:100%;min-width:720px}.table th,.table td{text-align:right;padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:middle}.table th{font-size:.84rem;color:#aaa9b5;font-weight:600}.table td{font-size:.91rem}.table tbody tr:hover{background:#ffffff04}.guild-cell{display:flex;align-items:center;gap:10px;min-width:180px}.guild-cell img{width:47px;height:47px;object-fit:cover;border-radius:10px;background:#252530}.guild-cell strong{display:block}.guild-cell small{color:var(--muted)}.badge{display:inline-flex;border-radius:30px;padding:4px 9px;font-size:.78rem;font-weight:700;background:#ffffff0c;color:#ccc}.badge.boys{background:#76a8ef1b;color:#a5c5ff}.badge.girls{background:#e17ca61b;color:#f2a8c2}.badge.mixed{background:#c9a9611b;color:#e6c988}.badge.on{background:#49b78317;color:#82d8ad}.badge.off{background:#df667317;color:#ff9da5}.empty{padding:30px 14px;text-align:center;color:var(--muted);border:1px dashed #ffffff20;border-radius:12px}.empty i{font-size:1.6rem;color:#676674;margin-bottom:10px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid .wide{grid-column:1/-1}.form-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px;margin-top:2px;color:var(--gold2);font-weight:700}.image-field{display:grid;grid-template-columns:1fr 92px;gap:9px;align-items:end}.preview{width:92px;height:72px;border-radius:10px;object-fit:cover;background:#20202b;border:1px solid var(--line)}input[type=file]{padding:8px}.help{font-size:.78rem;color:var(--muted);display:block;margin-top:5px;line-height:1.45}.checkbox-line{display:flex;align-items:center;gap:9px;color:#d3d2db;padding:9px 0}.checkbox-line input{accent-color:var(--gold);width:17px;height:17px}.modal{position:fixed;inset:0;background:#000a;z-index:40;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-box{background:#15151d;border:1px solid #ffffff19;border-radius:18px;width:min(860px,100%);max-height:min(92vh,900px);overflow:auto;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 21px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#15151df2;z-index:3}.modal-head h3{margin:0}.modal-body{padding:21px}.modal-actions{display:flex;justify-content:flex-start;gap:9px;padding:16px 21px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#15151df2}.close-x{width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:#ffffff08;color:#ddd}.content-edit{display:grid;gap:15px}.pill{padding:5px 9px;border-radius:20px;color:var(--gold2);background:#c9a96114;font-size:.78rem}.req-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px}.req-details{display:flex;flex-wrap:wrap;gap:7px 15px;color:var(--muted);font-size:.86rem}.req-details span{display:inline-flex;align-items:center;gap:6px}.toast{position:fixed;bottom:22px;left:22px;z-index:80;padding:12px 16px;border-radius:11px;background:#22232d;border:1px solid #ffffff18;box-shadow:var(--shadow);max-width:min(420px,calc(100vw - 40px));opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.setup-block{background:#0d0d13;border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:9px;overflow:auto;direction:ltr;text-align:left;color:#dad9e2;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.setup-step{display:grid;grid-template-columns:30px 1fr;gap:11px;margin:14px 0}.step-num{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#c9a9611a;color:var(--gold2);font-weight:800}.step-body{color:#c2c1ca;line-height:1.65}.step-body strong{color:var(--text)}.top-menu{display:none}.page-note{padding:13px 15px;border:1px solid #76a8ef30;background:#76a8ef0c;border-radius:11px;color:#c5d8f8;line-height:1.6;margin-bottom:15px;font-size:.9rem}
+    :root{
+      --bg:#08070c;--panel:#14131c;--panel2:#1c1a26;
+      --line:rgba(255,255,255,.08);
+      --gold:#ff5c74;--gold2:#ffb3c0;--gold-deep:#a01b34;
+      --violet:#a17dff;
+      --text:#f4f1f5;--muted:#a79ead;
+      --green:#5cc795;--red:#e06673;--blue:#7aa8ee;
+      --radius:5px 16px 5px 16px;--shadow:0 18px 55px rgba(0,0,0,.4);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(255,59,87,.09),transparent 34%),radial-gradient(ellipse at 0% 60%,rgba(161,125,255,.06),transparent 40%),var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .hidden{display:none!important}
+    .muted{color:var(--muted)}
+    .small{font-size:.84rem}
+    .gold{color:var(--gold2)}
+    ::selection{background:var(--gold-deep);color:#fff}
+    ::-webkit-scrollbar{width:9px;height:9px}
+    ::-webkit-scrollbar-track{background:#0b0a10}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--violet));border-radius:8px}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+    .login-card{width:min(440px,100%);background:linear-gradient(160deg,#1d1824,#100e16);border:1px solid rgba(255,59,87,.28);border-radius:8px 24px 8px 24px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .login-card::before{content:"";position:absolute;top:-1px;right:-1px;border-style:solid;border-width:0 26px 26px 0;border-color:transparent var(--bg) transparent transparent}
+    .crest{width:66px;height:66px;margin:0 auto 16px;border:1px solid var(--gold);border-radius:8px 20px 8px 20px;display:grid;place-items:center;color:var(--gold2);font:700 30px 'Shippori Mincho B1',serif;background:linear-gradient(145deg,rgba(255,59,87,.14),rgba(161,125,255,.06));box-shadow:0 0 28px rgba(255,59,87,.18)}
+    .login-card h1{text-align:center;margin:0;font:700 1.5rem "Aref Ruqaa",serif}
+    .login-card>p{text-align:center;color:var(--muted);margin:6px 0 24px}
+    .stack{display:grid;gap:14px}
+    .label{display:block;color:#cfc9d6;font-size:.9rem;margin-bottom:6px}
+    .field{width:100%;background:#0d0c13;color:var(--text);border:1px solid var(--line);border-radius:7px 3px 7px 3px;padding:12px 13px;outline:none;transition:.2s}
+    .field:focus{border-color:#ff5c7499;box-shadow:0 0 0 3px rgba(255,59,87,.1)}
+    .field::placeholder{color:#6f6a7c}
+    textarea.field{min-height:110px;resize:vertical;line-height:1.65}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:6px 14px 6px 14px;padding:10px 15px;color:var(--text);font-weight:700;transition:.18s}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .btn:disabled{opacity:.5;cursor:wait;transform:none}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,#ff5c74,#8f1834);box-shadow:0 5px 18px rgba(255,59,87,.25)}
+    .btn-soft{background:#ffffff0a;border-color:var(--line)}
+    .btn-danger{background:#e0667314;color:#ff9ca5;border-color:#e0667333}
+    .btn-good{background:#5cc79517;color:#7fdcb0;border-color:#5cc79535}
+    .btn-sm{padding:7px 10px;font-size:.84rem;border-radius:5px 11px 5px 11px}
+    .full{width:100%}
+    .notice{border:1px solid #ff5c7450;background:rgba(255,59,87,.07);color:#f3cdd3;padding:11px 13px;border-radius:6px 13px 6px 13px;font-size:.9rem;line-height:1.6}
+    .notice.error{border-color:#e0667355;background:#e0667310;color:#ffabb1}
+    .notice.success{border-color:#5cc79555;background:#5cc79510;color:#8be0b6}
+    .notice a{color:var(--gold2)}
+
+    .app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+    .sidebar{background:#100f17;border-left:1px solid var(--line);padding:21px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:10}
+    .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;border-bottom:1px solid var(--line)}
+    .brand-mark{width:43px;height:43px;border:1px solid #ff5c7499;border-radius:9px 15px 9px 15px;display:grid;place-items:center;color:var(--gold2);font:700 21px 'Shippori Mincho B1',serif;background:linear-gradient(145deg,rgba(255,59,87,.15),rgba(161,125,255,.07))}
+    .brand strong{display:block;font-size:1.03rem}
+    .brand small{color:var(--muted);font-size:.76rem}
+    .nav{padding-top:20px;display:grid;gap:6px}
+    .nav button{border:0;background:transparent;color:#b6aebf;text-align:right;padding:11px 12px;border-radius:7px 13px 7px 13px;display:flex;align-items:center;gap:12px;font-weight:600}
+    .nav button i{width:19px;color:#857f92}
+    .nav button:hover,.nav button.active{background:rgba(255,59,87,.1);color:var(--gold2)}
+    .nav button.active i{color:var(--gold)}
+    .side-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0}
+    .user-line{display:flex;align-items:center;gap:9px;font-size:.84rem;color:#e3dde8}
+    .avatar{width:33px;height:33px;border-radius:8px 12px 8px 12px;display:grid;place-items:center;background:rgba(255,59,87,.14);color:var(--gold2)}
+    .side-actions{display:flex;gap:8px;margin-top:12px}
+    .main{min-width:0}
+    .topbar{min-height:75px;padding:15px 27px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:rgba(8,7,12,.82);position:sticky;top:0;z-index:8;backdrop-filter:blur(14px)}
+    .top-title{display:flex;align-items:center;gap:12px}
+    .top-title h1{font-size:1.2rem;margin:0;font-family:"Aref Ruqaa",serif}
+    .top-title p{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+    .top-actions{display:flex;align-items:center;gap:9px}
+    .connection{font-size:.81rem;color:#8dd7ad;display:flex;align-items:center;gap:7px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 11px #5cc795}
+    .content{max-width:1440px;margin:auto;padding:25px 27px 48px}
+    .page{display:none}
+    .page.active{display:block;animation:pageIn .3s ease}
+    @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:21px}
+    .page-heading h2{margin:0;font-size:1.35rem;font-family:"Aref Ruqaa",serif}
+    .page-heading p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+    .stat-card,.card{background:linear-gradient(150deg,#1b1826,#12101a);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px #00000020}
+    .stat-card{padding:18px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+    .stat-card::before{content:"";position:absolute;top:-1px;right:-1px;border-style:solid;border-width:0 18px 18px 0;border-color:transparent var(--bg) transparent transparent}
+    .stat-card .number{font:800 1.8rem "Cinzel",serif;line-height:1.15}
+    .stat-card .caption{color:var(--muted);font-size:.86rem;margin-top:5px}
+    .stat-icon{width:46px;height:46px;border-radius:9px 15px 9px 15px;background:rgba(255,59,87,.1);color:var(--gold2);display:grid;place-items:center;font-size:1.05rem}
+    .grid-two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+    .card{padding:19px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    .card-head h3{margin:0;font-size:1.03rem}
+    .list{display:grid;gap:9px}
+    .list-row{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:6px 13px 6px 13px;background:#ffffff03}
+    .list-row img{width:44px;height:44px;border-radius:5px 11px 5px 11px;object-fit:cover;background:#221f2c}
+    .list-row .row-main{min-width:0;flex:1}
+    .list-row strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .list-row small{display:block;color:var(--muted);margin-top:3px}
+    .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .guild-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .guild-toolbar .field{max-width:270px}
+    .table-wrap{overflow-x:auto}
+    .table{border-collapse:collapse;width:100%;min-width:720px}
+    .table th,.table td{text-align:right;padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+    .table th{font-size:.84rem;color:#a79ead;font-weight:600}
+    .table td{font-size:.91rem}
+    .table tbody tr:hover{background:#ffffff04}
+    .guild-cell{display:flex;align-items:center;gap:10px;min-width:180px}
+    .guild-cell img{width:47px;height:47px;object-fit:cover;border-radius:5px 12px 5px 12px;background:#221f2c}
+    .guild-cell strong{display:block}
+    .guild-cell small{color:var(--muted)}
+    .badge{display:inline-flex;border-radius:3px 10px 3px 10px;padding:4px 9px;font-size:.78rem;font-weight:700;background:#ffffff0c;color:#ccc}
+    .badge.boys{background:#7aa8ee1b;color:#a9c7f5}
+    .badge.girls{background:#e17ca61b;color:#f2a8c2}
+    .badge.mixed{background:rgba(255,92,116,.14);color:var(--gold2)}
+    .badge.on{background:#5cc79517;color:#82d8ad}
+    .badge.off{background:#e0667317;color:#ff9da5}
+    .empty{padding:30px 14px;text-align:center;color:var(--muted);border:1px dashed #ffffff20;border-radius:7px 15px 7px 15px}
+    .empty i{font-size:1.6rem;color:#6f6a7c;margin-bottom:10px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .form-grid .wide{grid-column:1/-1}
+    .form-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px;margin-top:2px;color:var(--gold2);font-weight:700}
+    .image-field{display:grid;grid-template-columns:1fr 92px;gap:9px;align-items:end}
+    .preview{width:92px;height:72px;border-radius:6px 12px 6px 12px;object-fit:cover;background:#1f1c28;border:1px solid var(--line)}
+    input[type=file]{padding:8px}
+    .help{font-size:.78rem;color:var(--muted);display:block;margin-top:5px;line-height:1.45}
+    .checkbox-line{display:flex;align-items:center;gap:9px;color:#d8d2e0;padding:9px 0}
+    .checkbox-line input{accent-color:var(--gold);width:17px;height:17px}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:40;display:none;place-items:center;padding:18px}
+    .modal.open{display:grid}
+    .modal-box{background:#171522;border:1px solid #ffffff19;border-radius:8px 20px 8px 20px;width:min(860px,100%);max-height:min(92vh,900px);overflow:auto;box-shadow:var(--shadow)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 21px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#171522f2;z-index:3}
+    .modal-head h3{margin:0;font-family:"Aref Ruqaa",serif}
+    .modal-body{padding:21px}
+    .modal-actions{display:flex;justify-content:flex-start;gap:9px;padding:16px 21px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#171522f2}
+    .close-x{width:35px;height:35px;border:1px solid var(--line);border-radius:7px 12px 7px 12px;background:#ffffff08;color:#ddd}
+    .content-edit{display:grid;gap:15px}
+    .pill{padding:5px 10px;border-radius:3px 11px 3px 11px;color:var(--gold2);background:rgba(255,59,87,.12);font-size:.78rem;font-weight:700}
+    .req-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:6px 15px 6px 15px;margin-bottom:10px;background:linear-gradient(150deg,#ffffff02,transparent)}
+    .req-details{display:flex;flex-wrap:wrap;gap:7px 15px;color:var(--muted);font-size:.86rem}
+    .req-details span{display:inline-flex;align-items:center;gap:6px}
+    .toast{position:fixed;bottom:22px;left:22px;z-index:80;padding:12px 16px;border-radius:6px 14px 6px 14px;background:#221e2e;border:1px solid #ffffff18;box-shadow:var(--shadow);max-width:min(420px,calc(100vw - 40px));opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .setup-block{background:#0c0b12;border:1px solid var(--line);border-radius:7px 13px 7px 13px;padding:13px;margin-top:9px;overflow:auto;direction:ltr;text-align:left;color:#dcd8e4;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+    .setup-step{display:grid;grid-template-columns:30px 1fr;gap:11px;margin:14px 0}
+    .step-num{width:27px;height:27px;border-radius:6px 10px 6px 10px;display:grid;place-items:center;background:rgba(255,59,87,.12);color:var(--gold2);font-weight:800;font-family:"Cinzel",serif}
+    .step-body{color:#c6c0d0;line-height:1.65}
+    .step-body strong{color:var(--text)}
+    .top-menu{display:none}
+    .page-note{padding:13px 15px;border:1px solid #7aa8ee30;background:#7aa8ee0c;border-radius:6px 13px 6px 13px;color:#c9dcf8;line-height:1.6;margin-bottom:15px;font-size:.9rem}
     @media(max-width:1000px){.app{grid-template-columns:220px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}}
     @media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;top:0;right:0;bottom:0;width:min(285px,85vw);height:100dvh;transform:translateX(105%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.mobile-open{transform:translateX(0)}.top-menu{display:inline-flex}.topbar{padding:12px 15px}.content{padding:19px 14px 38px}.top-title h1{font-size:1.05rem}.connection span:last-child{display:none}.page-heading{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.stats{gap:9px}.stat-card{padding:13px}.stat-card .number{font-size:1.45rem}.stat-icon{width:39px;height:39px}.req-card{grid-template-columns:1fr}.guild-toolbar .field{max-width:none;flex:1;min-width:150px}.login-card{padding:25px 20px}}
   </style>
+<base target="_blank">
 </head>
 <body>
   <section id="loginView" class="login-wrap">
     <div class="login-card">
-      <div class="crest">Ε</div>
+      <div class="crest">王</div>
       <h1>لوحة إدارة إيريبوس</h1>
       <p>إدارة النقابات ومحتوى المملكة</p>
       <div id="configWarning" class="notice hidden" style="margin-bottom:14px"></div>
@@ -33,13 +179,13 @@
         <div class="notice">حساب التدريب فقط: <b dir="ltr">training@erebus.test</b> / <b dir="ltr">ErebusTraining2026!</b>. بياناته محلية ولا تتصل بقاعدة Firebase.</div>
         <div id="loginError" class="notice error hidden" role="alert"></div>
       </form>
-      <p class="small" style="margin:18px 0 0">استخدم حسابًا أنشأته من Firebase Authentication؛ لا يوجد تسجيل مدير من داخل هذه الصفحة.</p>
+      <p class="small" style="margin:18px 0 0;color:var(--muted)">استخدم حسابًا أنشأته من Firebase Authentication؛ لا يوجد تسجيل مدير من داخل هذه الصفحة.</p>
     </div>
   </section>
 
   <div id="appView" class="app hidden">
     <aside id="sidebar" class="sidebar">
-      <div class="brand"><div class="brand-mark">Ε</div><div><strong>مملكة إيريبوس</strong><small>لوحة الإدارة</small></div></div>
+      <div class="brand"><div class="brand-mark">王</div><div><strong>مملكة إيريبوس</strong><small>لوحة الإدارة</small></div></div>
       <nav class="nav" aria-label="القائمة الرئيسية">
         <button class="active" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i>نظرة عامة</button>
         <button data-page="guilds"><i class="fa-solid fa-people-group"></i>النقابات</button>
@@ -62,7 +208,7 @@
           </div>
           <div class="grid-two">
             <div class="card"><div class="card-head"><h3>النقابات الحالية</h3><button class="btn btn-soft btn-sm" data-go="guilds">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><div id="recentGuilds" class="list"></div></div>
-            <div class="card"><div class="card-head"><h3>تذكير مهم</h3><i class="fa-solid fa-circle-info gold"></i></div><div class="notice">الموقع العام حاليًا يعرض بيانات ثابتة، وحفظ العضوية يتم داخل متصفح الزائر فقط. هذه اللوحة تحفظ بيانات الإدارة في Firebase؛ يلزم توصيل صفحة الموقع بها حتى تظهر التغييرات للزوار وتصبح طلبات العضوية حقيقية.</div><div style="margin-top:14px"><button class="btn btn-soft btn-sm" data-go="setup"><i class="fa-solid fa-link"></i> خطوات الإعداد</button></div></div>
+            <div class="card"><div class="card-head"><h3>تذكير مهم</h3><i class="fa-solid fa-circle-info gold"></i></div><div class="notice">الموقع العام متصل بقاعدة Firebase مباشرة؛ أي تعديل هنا يظهر للزوار فورًا، وعضوياتهم تُحفظ في Firestore.</div><div style="margin-top:14px"><button class="btn btn-soft btn-sm" data-go="setup"><i class="fa-solid fa-link"></i> خطوات الإعداد</button></div></div>
           </div>
         </section>
 
@@ -73,7 +219,7 @@
 
         <section id="page-content" class="page">
           <div class="page-heading"><div><h2>محتوى الموقع</h2><p>تحرير العنوان والنبذة والإحصاءات والمميزات والأسئلة والقوانين.</p></div><button id="saveContentBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التغييرات</button></div>
-          <div class="page-note"><i class="fa-solid fa-circle-info"></i> يتم حفظ هذا المحتوى في <b>siteContent/main</b>. تظهر التغييرات على الصفحة العامة بعد ربط كود الموقع بهذه المجموعة.</div>
+          <div class="page-note"><i class="fa-solid fa-circle-info"></i> يتم حفظ هذا المحتوى في <b>siteContent/main</b> ويظهر فورًا في الموقع العام.</div>
           <form id="contentForm" class="content-edit">
             <div class="card"><div class="card-head"><h3>الرئيسية والإحصاءات</h3></div><div class="form-grid">
               <label><span class="label">العنوان الرئيسي</span><input id="cHeroTitle" class="field" maxlength="100"></label>
@@ -104,12 +250,12 @@
             <div class="setup-step"><div class="step-num">1</div><div class="step-body"><strong>أنشئ تطبيق Web في Firebase.</strong> من Firebase Console اختر مشروعك، أضف تطبيق ويب، وانسخ إعدادات <code>firebaseConfig</code> إلى أعلى ملف لوحة الإدارة داخل قسم CONFIGURATION. فعّل Authentication بطريقتي Email/Password للمدير وAnonymous للموقع العام، وأنشئ حساب المدير. أضف نطاق الموقع إلى Authentication → Settings → Authorized domains (مثل <code>arise00200.github.io</code>) حتى يسمح Firebase بتسجيل الدخول من GitHub Pages.</div></div>
             <div class="setup-step"><div class="step-num">2</div><div class="step-body"><strong>أضف معرّف المدير UID.</strong> بعد إنشاء المستخدم، انسخ UID من صفحة Authentication للمستخدمين. ضعه في مصفوفة <code>ADMIN_UIDS</code> داخل الملف، واستخدمه أيضًا مكان <code>CmLv5DwsewcA6I8DPHWI75tYyzm1</code> في قواعد الأمان أدناه. لا تستخدم البريد الإلكتروني وحده كحد أمني.</div></div>
             <div class="setup-step"><div class="step-num">3</div><div class="step-body"><strong>أنشئ قاعدة Cloud Firestore.</strong> افتح Firestore Database واضغط Create database لإنشاء قاعدة <code>(default)</code> في المشروع <code>erebus-f8d74</code>، ثم ألصق قواعد Firestore أدناه في تبويب Rules وانشرها. إعدادات Web وحدها لا تنشئ قاعدة البيانات؛ لا تستخدم قواعد تسمح للجميع بالكتابة.</div></div>
-            <div class="setup-step"><div class="step-num">4</div><div class="step-body"><strong>الصور تُستخدم عبر روابط HTTPS عامة مباشرة؛ هذا الموقع لا يحتاج إلى Firebase Storage. يجب أن يفتح الرابط الصورة نفسها دون تسجيل دخول.</div></div>
-            <div class="setup-step"><div class="step-num">5</div><div class="step-body"><strong>ضع الملف على GitHub Pages.</strong> ارفع <code>erebus-admin.html</code> بجانب <code>index.html</code> في مستودع الموقع وافتح مسار الصفحة. لا ترسل رابط هذه الصفحة علنًا؛ الأمان الحقيقي تفرضه قواعد Firebase وUID المدير.</div></div>
+            <div class="setup-step"><div class="step-num">4</div><div class="step-body"><strong>الصور تُستخدم عبر روابط HTTPS عامة مباشرة؛ هذا الموقع لا يحتاج إلى Firebase Storage. يجب أن يفتح الرابط الصورة نفسها دون تسجيل دخول.</strong></div></div>
+            <div class="setup-step"><div class="step-num">5</div><div class="step-body"><strong>ضع الملف على GitHub Pages.</strong> ارفع <code>erebus-admin.html</code> بجانب <code>erebus-kingdom.html</code> في مستودع الموقع وافتح مسار الصفحة. لا ترسل رابط هذه الصفحة علنًا؛ الأمان الحقيقي تفرضه قواعد Firebase وUID المدير.</div></div>
             <div class="setup-step"><div class="step-num">6</div><div class="step-body"><strong>حمّل البيانات الموجودة على الموقع.</strong> بعد نجاح الربط اضغط الزر أدناه لإنشاء النقابات الثماني والمحتوى الافتراضي في Firestore. العملية لا تستبدل السجلات الموجودة مسبقًا.</div></div>
-            <div class="notice" style="margin-top:15px"><b>تنبيه للبيانات الحالية:</b> أرقام العضوية والروابط الظاهرة بالموقع مكتوبة داخل HTML/JavaScript. راجع الأرقام والروابط قبل اعتمادها.</div>
+            <div class="notice" style="margin-top:15px"><b>تنبيه:</b> راجع أرقام العضوية والروابط قبل اعتمادها للزوار.</div>
             <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px"><button id="seedBtn" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> استيراد بيانات الموقع إلى Firestore</button><button id="copyFirestoreBtn" class="btn btn-soft"><i class="fa-regular fa-copy"></i> نسخ قواعد Firestore</button></div>
-            <h3 style="margin:24px 0 7px">قواعد Firestore</h3>
+            <h3 style="margin:24px 0 7px;font-family:'Aref Ruqaa',serif">قواعد Firestore</h3>
             <pre id="firestoreRules" class="setup-block">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -174,25 +320,24 @@ service cloud.firestore {
         <label><span class="label">عدد المنشورات</span><input id="gPosts" class="field" type="number" min="0" max="100000000" value="0"></label>
         <label><span class="label">رابط واتساب</span><input id="gWhatsapp" class="field" type="url" placeholder="https://chat.whatsapp.com/..."></label>
         <div class="form-section">الصور — أدخل روابط HTTPS مباشرة للصور. لا ترفع ملفات من الجهاز. في وضع التدريب التغييرات مؤقتة فقط.</div>
-        <label><span class="label">رابط صورة الغلاف</span><div class="image-field"><input id="gCover" class="field image-url" type="url" placeholder="https://..."><img id="previewCover" class="preview" alt="تدريب الغلاف"></div><span class="help">ألصق رابط HTTPS مباشرًا للصورة؛ يفضّل أن يفتح ملف الصورة نفسه.</span></label>
-        <label><span class="label">رابط صورة البطاقة</span><div class="image-field"><input id="gPoster" class="field image-url" type="url" placeholder="https://..."><img id="previewPoster" class="preview" alt="تدريب البطاقة"></div><span class="help">ألصق رابط HTTPS مباشرًا لصورة البطاقة.</span></label>
+        <label><span class="label">رابط صورة الغلاف</span><div class="image-field"><input id="gCover" class="field image-url" type="url" placeholder="https://..."><img id="previewCover" class="preview" alt="معاينة الغلاف"></div><span class="help">ألصق رابط HTTPS مباشرًا للصورة؛ يفضّل أن يفتح ملف الصورة نفسه.</span></label>
+        <label><span class="label">رابط صورة البطاقة</span><div class="image-field"><input id="gPoster" class="field image-url" type="url" placeholder="https://..."><img id="previewPoster" class="preview" alt="معاينة البطاقة"></div><span class="help">ألصق رابط HTTPS مباشرًا لصورة البطاقة.</span></label>
         <label><span class="label">اسم المؤسس</span><input id="gFounderName" class="field" maxlength="100"></label>
         <label><span class="label">صفة المؤسس</span><input id="gFounderTitle" class="field" maxlength="100"></label>
-        <label class="wide"><span class="label">رابط صورة المؤسس</span><div class="image-field"><input id="gFounderAvatar" class="field image-url" type="url" placeholder="https://..."><img id="previewFounder" class="preview" alt="تدريب صورة المؤسس"></div><span class="help">ألصق رابط HTTPS مباشرًا لصورة المؤسس.</span></label>
+        <label class="wide"><span class="label">رابط صورة المؤسس</span><div class="image-field"><input id="gFounderAvatar" class="field image-url" type="url" placeholder="https://..."><img id="previewFounder" class="preview" alt="معاينة صورة المؤسس"></div><span class="help">ألصق رابط HTTPS مباشرًا لصورة المؤسس.</span></label>
         <div class="form-section">التعريف والضوابط</div>
         <label class="wide"><span class="label">وصف النقابة</span><textarea id="gDesc" class="field" maxlength="1200" required></textarea></label>
         <label class="wide"><span class="label">قوانين النقابة وخصوصيتها</span><textarea id="gRules" class="field" maxlength="1200"></textarea></label>
-        <label class="wide checkbox-line"><input id="gActive" type="checkbox" checked> <span>النقابة مفعّلة وتظهر للزوار عند ربط الموقع بفايربيس</span></label>
+        <label class="wide checkbox-line"><input id="gActive" type="checkbox" checked> <span>النقابة مفعّلة وتظهر للزوار</span></label>
       </div><div id="guildFormError" class="notice error hidden" style="margin-top:13px"></div></div>
       <div class="modal-actions"><button id="saveGuildBtn" class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ النقابة</button><button class="btn btn-soft" type="button" data-close="guildModal">إلغاء</button></div></form>
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
-    import { getFirestore, collection, doc, getDoc, getDocs, onSnapshot, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, collection, doc, getDoc, getDocs, onSnapshot, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
     /* ========================= CONFIGURATION ========================= */
     const firebaseConfig = {
@@ -226,7 +371,7 @@ service cloud.firestore {
         {title:'انتقاء دقيق',description:'عضوية مختارة بعناية، تجربة تجمع عشاق الأنمي الحقيقيين فقط.',icon:'fa-gem'}
       ],
       faqs:[
-        {question:'كيف أنضم لنقابة؟',answer:'اضغط على البطاقة التي تريدها، ثم اضغط زر "تقديم طلب الانضمام" في النافذة المنبثقة. سيتم تسجيلك فوراً كعضو في تلك النقابة، ويمكنك الانضمام لمجموعة الواتساب من نفس النافذة.'},
+        {question:'كيف أنضم لنقابة؟',answer:'اضغط على البطاقة التي تريدها، ثم اضغط زر "انضم لهذه النقابة" في النافذة المنبثقة. سيتم تسجيلك فوراً كعضو في تلك النقابة، ويمكنك الانضمام لمجموعة الواتساب من نفس النافذة.'},
         {question:'هل يمكنني الانضمام لأكثر من نقابة؟',answer:'لا، يمكنك الانضمام لنقابة واحدة فقط في كل وقت. هذا القرار يضمن التركيز والخصوصية لكل نقابة.'},
         {question:'كيف أغادر نقابتي الحالية؟',answer:'افتح النقابة التي أنت عضو فيها، واضغط زر "مغادرة هذه النقابة". أو استخدم زر المغادرة في الشريط الأخضر أعلى قائمة النقابات.'},
         {question:'هل النقابات مختلطة؟',answer:'لا، كل نقابة لها فئة خاصة بها (شباب أو بنات) لتوفير أعلى درجات الراحة والخصوصية لجميع الأعضاء.'},
@@ -241,7 +386,7 @@ service cloud.firestore {
     let trainingMode = false;
     let guilds = [], requests = [], members = [], siteContent = null, unsubscribers = [], currentEditId = null, toastTimer;
     const pageTitles = {dashboard:'نظرة عامة',guilds:'إدارة النقابات',content:'محتوى الموقع',requests:'طلبات الانضمام',setup:'إعداد الربط'};
-    const defaultImage = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"><rect width="100%" height="100%" fill="#20202b"/><text x="50%" y="54%" text-anchor="middle" fill="#777" font-size="12" font-family="sans-serif">Erebus</text></svg>');
+    const defaultImage = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"><rect width="100%" height="100%" fill="#1f1c28"/><text x="50%" y="54%" text-anchor="middle" fill="#777" font-size="12" font-family="sans-serif">Erebus</text></svg>');
 
     function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3400)}
     function errText(error){const code=error?.code||'';const map={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد مستخدم بهذا البريد.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/too-many-requests':'محاولات كثيرة؛ انتظر قليلًا ثم حاول.','auth/invalid-email':'صيغة البريد الإلكتروني غير صحيحة.','auth/network-request-failed':'تعذر الاتصال بالإنترنت.','permission-denied':'رفضت قواعد Firebase هذا الإجراء. تحقق من UID المدير والقواعد المنشورة.'};return map[code]||error?.message||'حدث خطأ غير متوقع.'}
@@ -263,7 +408,7 @@ service cloud.firestore {
     function enterTrainingMode(){stopListeners();trainingMode=true;guilds=JSON.parse(JSON.stringify(DEFAULT_GUILDS));siteContent=JSON.parse(JSON.stringify(DEFAULT_CONTENT));requests=[{id:'training-request-1',name:'ياسر التدريبي',guildId:'knights',guildName:'نقابة الفرسان',email:'member@example.test',status:'pending',note:'طلب افتراضي لتدريب شاشة مراجعة الطلبات.',createdAt:Date.now()-3600000},{id:'training-request-2',name:'نورة التدريبية',guildId:'roses',guildName:'نقابة الزهرات',email:'noura@example.test',status:'approved',note:'طلب تدريبي مقبول.',createdAt:Date.now()-86400000}];members=[{uid:'training-user-1',guildId:'knights',active:true},{uid:'training-user-2',guildId:'roses',active:true}];$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('adminEmail').textContent='training@erebus.test (تدريب)';$('connectionText').textContent='وضع التدريب — غير متصل';document.querySelector('.connection .dot').style.background='#e5b75b';renderGuilds();renderRequests();fillContentForm(siteContent);renderDashboard();toast('دخلت وضع التدريب. أي تعديل هنا لا يُحفظ في Firebase.')}
     if(auth)onAuthStateChanged(auth,async user=>{
       if(trainingMode)return;
-      if(!user){if(trainingMode)return;stopListeners();$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');return}
+      if(!user){stopListeners();$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');return}
       if(!ADMIN_UIDS.includes(user.uid)){await signOut(auth);showLoginError('هذا الحساب ليس ضمن قائمة المديرين. أضف UID الحساب إلى ADMIN_UIDS داخل الملف، ثم انشر قواعد Firebase باستخدام UID نفسه.');return}
       $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('adminEmail').textContent=user.email||user.uid;startListeners();
     });
@@ -295,7 +440,6 @@ service cloud.firestore {
     }
     $('guildSearch').addEventListener('input',renderGuilds);$('guildFilter').addEventListener('change',renderGuilds);
 
-    const fieldIds=['gId','gTitle','gGender','gOrder','gMembers','gFounded','gPosts','gWhatsapp','gCover','gPoster','gFounderName','gFounderTitle','gFounderAvatar','gDesc','gRules'];
     function openGuildModal(id=null){currentEditId=id;const g=id?guilds.find(x=>x.id===id):null;$('guildModalTitle').textContent=g?'تعديل '+(g.title||'النقابة'):'إضافة نقابة';$('guildFormError').classList.add('hidden');$('guildForm').reset();$('gId').disabled=!!g;$('gId').value=g?.id||'';$('gTitle').value=g?.title||'';$('gGender').value=g?.gender||'boys';$('gOrder').value=g?.sortOrder??(guilds.length+1)*10;$('gMembers').value=g?.members??0;$('gFounded').value=g?.founded||new Date().getFullYear();$('gPosts').value=g?.posts??0;$('gWhatsapp').value=g?.whatsapp||'';$('gCover').value=g?.cover||'';$('gPoster').value=g?.poster||'';$('gFounderName').value=g?.founder?.name||'';$('gFounderTitle').value=g?.founder?.title||'';$('gFounderAvatar').value=g?.founder?.avatar||'';$('gDesc').value=g?.desc||'';$('gRules').value=g?.rules||'';$('gActive').checked=g?.active!==false;['Cover','Poster','Founder'].forEach((n,i)=>{const v=[g?.cover,g?.poster,g?.founder?.avatar][i];$('preview'+n).src=imgUrl(v)});$('guildModal').classList.add('open')}
     $('gTitle').addEventListener('input',()=>{if(currentEditId||$('gId').value)return;const slug=$('gTitle').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');$('gId').value=slug||`guild-${guilds.length+1}`});
     [['gCover','previewCover'],['gPoster','previewPoster'],['gFounderAvatar','previewFounder']].forEach(([input,preview])=>$(input).addEventListener('input',()=>$(preview).src=imgUrl($(input).value)));
@@ -306,7 +450,6 @@ service cloud.firestore {
       const whatsapp=$('gWhatsapp').value.trim();if(whatsapp&&!safeUrl(whatsapp)){errorBox.textContent='رابط واتساب يجب أن يبدأ بـ https:// أو http://';errorBox.classList.remove('hidden');return}
       setBusy(button,true,'جارٍ الحفظ');try{
         const old=guilds.find(g=>g.id===id)||{};let cover=$('gCover').value.trim(),poster=$('gPoster').value.trim(),avatar=$('gFounderAvatar').value.trim();
-        
         for(const [name,url] of [['الغلاف',cover],['البطاقة',poster],['صورة المؤسس',avatar]])if(url&&!safeUrl(url))throw new Error('رابط '+name+' يجب أن يبدأ بـ https:// أو http://');
         const data={title:$('gTitle').value.trim(),gender:$('gGender').value,cover,poster,members:Number($('gMembers').value)||0,founded:$('gFounded').value.trim(),posts:Number($('gPosts').value)||0,founder:{name:$('gFounderName').value.trim(),title:$('gFounderTitle').value.trim(),avatar},whatsapp,desc:$('gDesc').value.trim(),rules:$('gRules').value.trim(),sortOrder:Number($('gOrder').value)||0,active:$('gActive').checked,createdAt:old.createdAt||(trainingMode?Date.now():serverTimestamp()),updatedAt:trainingMode?Date.now():serverTimestamp()};
         if(trainingMode){const index=guilds.findIndex(x=>x.id===id);if(index>=0)guilds[index]={id,...data};else guilds.push({id,...data});renderGuilds();renderDashboard()}else await setDoc(doc(db,'guilds',id),data);$('guildModal').classList.remove('open');toast(trainingMode?'حُفظ التعديل داخل التدريب فقط ولم يُرسل إلى Firebase.':'تم حفظ بيانات النقابة.');
